@@ -66,9 +66,11 @@ topkoong.github.io/
 │   │   └── social-preview.astro # Social media preview
 │   ├── plugins/              # Custom Astro plugins
 │   │   └── remark-mermaid-astro.js # Mermaid diagram support
+│   ├── lib/                  # Shared helpers (blog post loader)
 │   ├── styles/               # Global stylesheets
 │   │   └── global.css        # Tailwind CSS entry point and configuration
 │   └── assets/               # Static assets processed by Astro
+├── mcp/                      # MCP server for AI assistants (see mcp/README.md)
 ├── astro.config.mjs          # Astro configuration
 ├── tsconfig.json            # TypeScript configuration
 ├── package.json             # Dependencies and scripts
@@ -276,6 +278,17 @@ pnpm build
 - **Dark Mode**: Class-based strategy (`@custom-variant dark`)
 - **Content**: Automatic source detection
 - **Plugins**: Typography plugin for prose styling (`@plugin`)
+
+## 🤖 MCP Server
+
+The blog can be used from AI assistants (Claude, Cursor, VS Code, ...) through the
+[Model Context Protocol](https://modelcontextprotocol.io).
+
+- **JSON feed**: The site publishes `/api/posts.json`, `/api/posts/<slug>.json` and `/api/profile.json`
+- **Server**: `mcp/server.mjs` runs locally over stdio and reads that feed
+- **Tools**: `list_posts`, `search_posts`, `get_post`, `get_profile`
+
+See [mcp/README.md](mcp/README.md) for setup instructions.
 
 ## 📊 Performance
 

@@ -1,0 +1,20 @@
+{
+  "name": "topkoong-site-mcp",
+  "version": "0.1.0",
+  "description": "MCP server for topkoong.github.io: lets AI assistants list, search and read the blog",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "topkoong-site-mcp": "./server.mjs"
+  },
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.5.0",
+    "zod": "^4.6.7"
+  }
+}
