@@ -89,7 +89,7 @@ const letters = text.split('');
   }
 
   /* Gradient text styling for enhanced visual appeal */
-  .gradual-spacing.bg-gradient-to-r {
+  .gradual-spacing.bg-linear-to-r {
     background: linear-gradient(to right, #1f2937, #374151, #111827);
     -webkit-background-clip: text;
     background-clip: text;
@@ -98,7 +98,7 @@ const letters = text.split('');
   }
 
   /* Dark mode gradient variant */
-  .dark .gradual-spacing.bg-gradient-to-r {
+  .dark .gradual-spacing.bg-linear-to-r {
     background: linear-gradient(to right, #f3f4f6, #e5e7eb, #f9fafb);
     -webkit-background-clip: text;
     background-clip: text;
@@ -166,7 +166,7 @@ const letters = text.split('');
 
   /* Fallback for browsers that don't support background-clip: text */
   @supports not (-webkit-background-clip: text) {
-    .gradual-spacing.bg-gradient-to-r {
+    .gradual-spacing.bg-linear-to-r {
       background: none;
       color: #3b82f6;
     }

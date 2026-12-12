@@ -20,6 +20,8 @@
 // Base layout component that provides common structure and styling
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
+// Global stylesheet: loads Tailwind CSS v4 (theme, base styles and utilities)
+import '../styles/global.css';
 
 /**
  * Props interface for the Layout component
@@ -232,6 +234,9 @@ const structuredData = {
 
   <!-- Global styles for consistent theming and transitions -->
   <style is:global>
+    /* Lets this block use @apply with Tailwind v4 without duplicating its CSS */
+    @reference '../styles/global.css';
+
     /* Performance optimizations */
     * {
       box-sizing: border-box;

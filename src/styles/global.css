@@ -1,0 +1,37 @@
+/**
+ * Global Tailwind CSS entry point (Tailwind CSS v4)
+ *
+ * Tailwind v4 is configured in CSS instead of tailwind.config.mjs:
+ * - `@import 'tailwindcss'` loads the theme, base (preflight) and utilities
+ * - `@plugin` registers the typography plugin used for blog post prose
+ * - `@custom-variant dark` keeps the class-based dark mode strategy
+ *   (toggled by adding/removing the `dark` class on <html>)
+ */
+@import 'tailwindcss';
+
+/* Typography plugin: provides the `prose` classes for markdown content */
+@plugin '@tailwindcss/typography';
+
+/* Class-based dark mode. Must match the theme toggle implementation. */
+@custom-variant dark (&:is(.dark *));
+
+/*
+  Tailwind v3 compatibility styles, so the site looks and behaves the same
+  as it did before the v4 upgrade:
+  - v4 changed the default border color to `currentcolor`
+  - v4 changed buttons to use the default cursor instead of a pointer
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+}

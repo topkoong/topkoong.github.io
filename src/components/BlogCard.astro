@@ -57,7 +57,7 @@ const { title, description, date, slug } = Astro.props;
     >
       <!-- Subtle gradient overlay that appears on hover -->
       <div
-        class='absolute inset-0 bg-gradient-to-br from-purple-500/5 via-blue-500/5 to-pink-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300'
+        class='absolute inset-0 bg-linear-to-br from-purple-500/5 via-blue-500/5 to-pink-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300'
       >
       </div>
 
@@ -77,7 +77,7 @@ const { title, description, date, slug } = Astro.props;
 
         <!-- Blog post title with hover color change -->
         <h2
-          class='text-xl font-bold text-gray-900 dark:text-white mb-4 group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors duration-300 line-clamp-2 flex-grow'
+          class='text-xl font-bold text-gray-900 dark:text-white mb-4 group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors duration-300 line-clamp-2 grow'
         >
           {title}
         </h2>

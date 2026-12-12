@@ -121,7 +121,7 @@ const sortedPosts = publishedPosts
       - Lowest z-index to stay behind content
     -->
     <div
-      class='fixed inset-0 bg-gradient-to-br from-purple-50/30 via-blue-50/20 to-pink-50/30 dark:from-purple-900/10 dark:via-blue-900/5 dark:to-pink-900/10 z-0'
+      class='fixed inset-0 bg-linear-to-br from-purple-50/30 via-blue-50/20 to-pink-50/30 dark:from-purple-900/10 dark:via-blue-900/5 dark:to-pink-900/10 z-0'
     >
     </div>
 
@@ -219,7 +219,7 @@ const sortedPosts = publishedPosts
             <h1 class='mb-8'>
               <GradualSpacing
                 text="Hey, I'm Top."
-                className='text-7xl md:text-8xl font-black tracking-tight leading-tight standout-title'
+                className='text-7xl md:text-8xl font-black tracking-tight leading-tight md:leading-none standout-title'
               />
             </h1>
 
@@ -255,7 +255,7 @@ const sortedPosts = publishedPosts
                 'Scaling',
                 'Knowledge.',
               ]}
-              className='text-xl md:text-2xl text-blue-600 dark:text-blue-400 font-medium leading-relaxed max-w-4xl mx-auto'
+              className='text-xl md:text-2xl text-blue-600 dark:text-blue-400 font-medium leading-relaxed md:leading-8 max-w-4xl mx-auto'
               delay={0.1}
             />
           </div>

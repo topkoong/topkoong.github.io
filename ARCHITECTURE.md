@@ -6,8 +6,8 @@ This document provides a comprehensive overview of the project architecture, bui
 
 ### Technology Stack
 
-- **Framework**: Astro 5.x - Modern static site generator
-- **Styling**: Tailwind CSS 3.x - Utility-first CSS framework
+- **Framework**: Astro 7.x - Modern static site generator
+- **Styling**: Tailwind CSS 4.x - Utility-first CSS framework
 - **Language**: TypeScript - Type-safe development
 - **Package Manager**: pnpm - Fast, disk space efficient package manager
 - **Deployment**: GitHub Pages - Static site hosting
@@ -16,14 +16,15 @@ This document provides a comprehensive overview of the project architecture, bui
 
 ```json
 {
-  "astro": "^5.1.1",                    // Core framework
-  "@astrojs/tailwind": "^5.1.4",       // Tailwind integration
-  "@astrojs/sitemap": "^3.6.0",        // SEO sitemap generation
-  "@astrojs/partytown": "^2.1.4",      // Third-party script optimization
-  "tailwindcss": "^3.4.17",            // CSS framework
-  "@tailwindcss/typography": "^0.5.15", // Prose styling
-  "mermaid": "^11.7.0",                // Diagram generation
-  "framer-motion": "^12.23.24"        // Animation library (future use)
+  "astro": "^7.5.0",                    // Core framework
+  "@astrojs/markdown-remark": "^7.4.0", // Unified (remark/rehype) Markdown processor
+  "@astrojs/sitemap": "^3.7.7",        // SEO sitemap generation
+  "@astrojs/partytown": "^2.1.9",      // Third-party script optimization
+  "tailwindcss": "^4.3.5",             // CSS framework
+  "@tailwindcss/vite": "^4.3.5",       // Tailwind Vite plugin
+  "@tailwindcss/typography": "^0.5.20", // Prose styling
+  "mermaid": "^12.4.1",                // Diagram generation
+  "framer-motion": "^15.0.2"          // Animation library (future use)
 }
 ```
 
@@ -51,9 +52,10 @@ topkoong.github.io/
 │   │   └── social-preview.astro # Social media preview
 │   ├── plugins/             # Custom Astro plugins
 │   │   └── remark-mermaid-astro.js # Mermaid diagram support
+│   ├── styles/              # Global stylesheets
+│   │   └── global.css       # Tailwind CSS entry point and configuration
 │   └── assets/              # Static assets processed by Astro
 ├── astro.config.mjs         # Astro configuration
-├── tailwind.config.mjs      # Tailwind CSS configuration
 ├── tsconfig.json           # TypeScript configuration
 └── package.json            # Dependencies and scripts
 ```
@@ -75,12 +77,14 @@ The Astro configuration handles:
   - Custom Mermaid diagram support
   - Remark plugins for enhanced functionality
 
-### Tailwind Configuration (`tailwind.config.mjs`)
+### Tailwind Configuration (`src/styles/global.css`)
 
-- **Dark Mode**: Class-based strategy for theme switching
-- **Content Scanning**: All file types in `src/` directory
-- **Plugins**: Typography plugin for prose styling
-- **Extensibility**: Ready for custom theme extensions
+Tailwind CSS v4 is configured in CSS and runs as a Vite plugin (`@tailwindcss/vite`).
+
+- **Dark Mode**: Class-based strategy for theme switching (`@custom-variant dark`)
+- **Content Scanning**: Automatic source detection
+- **Plugins**: Typography plugin for prose styling (`@plugin`)
+- **Extensibility**: Add custom theme values with `@theme`
 
 ### TypeScript Configuration (`tsconfig.json`)
 

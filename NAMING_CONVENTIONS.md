@@ -78,7 +78,6 @@ src/pages/
 ```
 ├── astro.config.mjs        ✅ lowercase, framework convention
 ├── package.json            ✅ lowercase, standard
-├── tailwind.config.mjs     ✅ lowercase, framework convention
 ├── tsconfig.json           ✅ lowercase, standard
 └── .github/
     └── workflows/

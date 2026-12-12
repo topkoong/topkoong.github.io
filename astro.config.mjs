@@ -5,7 +5,7 @@
  * and markdown processing settings for the personal blog website.
  *
  * Key Features:
- * - Tailwind CSS for styling
+ * - Tailwind CSS v4 for styling (via the official Vite plugin)
  * - Sitemap generation for SEO
  * - Partytown for third-party script optimization
  * - Shiki syntax highlighting with Dracula theme
@@ -18,7 +18,8 @@ import { defineConfig } from 'astro/config';
 import partytown from '@astrojs/partytown';
 import remarkMermaidAstro from './src/plugins/remark-mermaid-astro.js';
 import sitemap from '@astrojs/sitemap';
-import tailwind from '@astrojs/tailwind';
+import tailwindcss from '@tailwindcss/vite';
+import { unified } from '@astrojs/markdown-remark';
 
 // https://astro.build/config
 export default defineConfig({
@@ -27,9 +28,6 @@ export default defineConfig({
 
   // Astro integrations for enhanced functionality
   integrations: [
-    // Tailwind CSS integration for utility-first styling
-    tailwind(),
-
     // Automatic sitemap generation for SEO
     sitemap(),
 
@@ -43,6 +41,10 @@ export default defineConfig({
     }),
   ],
 
+  // Keep the HTML whitespace handling used before Astro 7
+  // (Astro 7 defaults to 'jsx', which strips whitespace between inline elements)
+  compressHTML: true,
+
   // Build optimizations for production
   build: {
     // Automatically inline small CSS files to reduce HTTP requests
@@ -51,24 +53,17 @@ export default defineConfig({
 
   // Vite configuration for advanced build optimizations
   vite: {
-    build: {
-      rollupOptions: {
-        output: {
-          // Create separate chunks for large libraries to improve caching
-          manualChunks: {
-            // Separate chunk for Framer Motion (if used in future)
-            'framer-motion': ['framer-motion'],
-            // Separate chunk for Mermaid diagrams
-            mermaid: ['mermaid'],
-            // Separate chunk for Tailwind CSS
-            tailwind: ['tailwindcss'],
-          },
-        },
-      },
-    },
+    // Tailwind CSS v4 runs as a Vite plugin (configured in src/styles/global.css)
+    plugins: [tailwindcss()],
+
+    // Note: no manual chunk configuration is needed. Vite 8 bundles with Rolldown,
+    // which no longer supports the object form of `manualChunks`. Mermaid is loaded
+    // with a dynamic import(), so it is already split into its own lazy chunks
+    // (one per diagram type) and only downloaded on posts that contain diagrams.
+
     // Performance optimizations
     optimizeDeps: {
-      include: ['mermaid', 'tailwindcss'],
+      include: ['mermaid'],
     },
   },
 
@@ -106,19 +101,25 @@ export default defineConfig({
       ],
     },
 
-    // Remark plugins for markdown processing
-    remarkPlugins: [
-      // Custom plugin for Mermaid diagram support
-      remarkMermaidAstro,
-    ],
+    // Markdown processor
+    // Astro 7 renders Markdown with its native Sätteri pipeline by default.
+    // This site relies on a custom remark plugin (Mermaid diagrams), so it
+    // keeps the unified (remark/rehype) processor from @astrojs/markdown-remark.
+    processor: unified({
+      // Remark plugins for markdown processing
+      remarkPlugins: [
+        // Custom plugin for Mermaid diagram support
+        remarkMermaidAstro,
+      ],
 
-    // Rehype plugins for HTML processing
-    rehypePlugins: [
-      // Placeholder for future HTML transformations
-      () => (tree) => {
-        return tree;
-      },
-    ],
+      // Rehype plugins for HTML processing
+      rehypePlugins: [
+        // Placeholder for future HTML transformations
+        () => (tree) => {
+          return tree;
+        },
+      ],
+    }),
 
     // Use Shiki for syntax highlighting (better than Prism)
     syntaxHighlight: 'shiki',

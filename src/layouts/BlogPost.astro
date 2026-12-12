@@ -169,6 +169,10 @@ const allKeywords = `software engineer, full-stack development, automation, tuto
         mermaid.default.initialize({
           startOnLoad: false, // We'll manually trigger rendering
           theme: isDarkMode ? 'dark' : 'default',
+          // Mermaid 12 changed its defaults (neo look, new layout engine).
+          // Keep the classic look and dagre layout the diagrams were designed for.
+          look: 'classic',
+          layout: 'dagre',
           securityLevel: 'loose', // Allow more diagram types
           fontFamily: 'system-ui, -apple-system, sans-serif',
           fontSize: 16,
@@ -178,6 +182,10 @@ const allKeywords = `software engineer, full-stack development, automation, tuto
             curve: 'basis',
             nodeSpacing: 50,
             rankSpacing: 50,
+            // Mermaid 12 wraps labels at 120px and gives nodes a uniform width.
+            // Keep the previous sizing: wrap at 200px, size nodes to their label.
+            wrappingWidth: 200,
+            minNodeWidth: 0,
           },
           // Theme-specific color variables
           themeVariables: isDarkMode

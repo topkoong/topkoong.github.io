@@ -91,7 +91,7 @@ We welcome various types of contributions:
 #### Styles
 - **Global Styles**: Add to layout components
 - **Component Styles**: Use scoped styles in components
-- **Tailwind Config**: Extend theme in `tailwind.config.mjs`
+- **Tailwind Config**: Extend theme with `@theme` in `src/styles/global.css`
 
 ### Git Workflow
 

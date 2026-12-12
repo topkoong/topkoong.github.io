@@ -4,7 +4,7 @@ A modern, responsive personal blog built with Astro, featuring dark/light mode, 
 
 ## 🌟 Features
 
-- **Modern Tech Stack**: Built with Astro 5.x for optimal performance
+- **Modern Tech Stack**: Built with Astro 7.x for optimal performance
 - **Dark/Light Mode**: Seamless theme switching with localStorage persistence
 - **Responsive Design**: Mobile-first approach with Tailwind CSS
 - **Animated Components**: Custom animations and interactive elements
@@ -17,7 +17,7 @@ A modern, responsive personal blog built with Astro, featuring dark/light mode, 
 
 ### Prerequisites
 
-- Node.js 18+
+- Node.js 22.23.4+ (required by Astro 7)
 - pnpm (recommended) or npm
 
 ### Installation
@@ -66,9 +66,10 @@ topkoong.github.io/
 │   │   └── social-preview.astro # Social media preview
 │   ├── plugins/              # Custom Astro plugins
 │   │   └── remark-mermaid-astro.js # Mermaid diagram support
+│   ├── styles/               # Global stylesheets
+│   │   └── global.css        # Tailwind CSS entry point and configuration
 │   └── assets/               # Static assets processed by Astro
 ├── astro.config.mjs          # Astro configuration
-├── tailwind.config.mjs       # Tailwind CSS configuration
 ├── tsconfig.json            # TypeScript configuration
 ├── package.json             # Dependencies and scripts
 ├── sync-master.sh           # Branch synchronization script
@@ -161,8 +162,8 @@ topkoong.github.io/
 
 ### Key Technologies
 
-- **Astro 5.x**: Modern static site generator
-- **Tailwind CSS**: Utility-first CSS framework
+- **Astro 7.x**: Modern static site generator
+- **Tailwind CSS 4.x**: Utility-first CSS framework
 - **TypeScript**: Type-safe development
 - **Shiki**: Syntax highlighting for code blocks
 - **Mermaid**: Diagram generation in markdown
@@ -266,15 +267,15 @@ pnpm build
 ### Astro Configuration (`astro.config.mjs`)
 
 - **Site URL**: Configured for GitHub Pages
-- **Integrations**: Tailwind, Sitemap, Partytown
-- **Build Optimizations**: Inline stylesheets, manual chunks
+- **Integrations**: Sitemap, Partytown (Tailwind runs as a Vite plugin)
+- **Build Optimizations**: Inline stylesheets, automatic code splitting
 - **Markdown**: Shiki syntax highlighting, Mermaid support
 
-### Tailwind Configuration (`tailwind.config.mjs`)
+### Tailwind Configuration (`src/styles/global.css`)
 
-- **Dark Mode**: Class-based strategy
-- **Content**: Scans all file types for classes
-- **Plugins**: Typography plugin for prose styling
+- **Dark Mode**: Class-based strategy (`@custom-variant dark`)
+- **Content**: Automatic source detection
+- **Plugins**: Typography plugin for prose styling (`@plugin`)
 
 ## 📊 Performance
 
