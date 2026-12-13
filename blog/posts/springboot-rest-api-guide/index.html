@@ -7,7 +7,8 @@
   - Responsive prose content with Tailwind Typography
   - Dark/light mode support for all elements
   - Smooth fade-in animations
---><html lang="en"> <head><!-- Basic HTML meta tags --><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><meta name="generator" content="Astro v5.14.5"><!-- Google Fonts for better typography --><!-- Preconnect to Google Fonts for faster loading --><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><!-- Load Inter (body text) and JetBrains Mono (code) fonts --><!-- Using font-display: swap for better performance --><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><!-- Performance optimizations --><!-- DNS prefetch for external resources --><link rel="dns-prefetch" href="//fonts.googleapis.com"><link rel="dns-prefetch" href="//fonts.gstatic.com"><!-- Preload critical resources --><link rel="preload" href="/favicon.svg" as="image" type="image/svg+xml"><!-- Primary Meta Tags for SEO --><title>🚀 Spring Boot 3 + Lombok: สร้าง CRUD Microservice API ที่สุดคลีนและเร็ว!</title><meta name="title" content="🚀 Spring Boot 3 + Lombok: สร้าง CRUD Microservice API ที่สุดคลีนและเร็ว!"><meta name="description" content="เบื่อโค้ดเยอะ? มาดูวิธีสร้าง RESTful CRUD API ฉบับงานจริงด้วย Spring Boot 3, Lombok, และ Spring Data JPA พร้อมเจาะลึก Path/Query Parameters, API Versioning, และเอกสาร OpenAPI (Swagger) สำหรับงาน Production"><meta name="keywords" content="software engineer, full-stack development, automation, tutorials, blog, programming, web development"><meta name="author" content="Theeruttop (Toppy)"><meta name="robots" content="index, follow"><meta name="language" content="English"><meta name="revisit-after" content="7 days"><!-- Canonical URL to prevent duplicate content issues --><link rel="canonical" href="https://topkoong.github.io/blog/posts/springboot-rest-api-guide/"><!-- Open Graph / Facebook Meta Tags --><!-- These tags control how the page appears when shared on Facebook --><meta property="og:type" content="article"><meta property="og:url" content="https://topkoong.github.io/blog/posts/springboot-rest-api-guide/"><meta property="og:title" content="🚀 Spring Boot 3 + Lombok: สร้าง CRUD Microservice API ที่สุดคลีนและเร็ว!"><meta property="og:description" content="เบื่อโค้ดเยอะ? มาดูวิธีสร้าง RESTful CRUD API ฉบับงานจริงด้วย Spring Boot 3, Lombok, และ Spring Data JPA พร้อมเจาะลึก Path/Query Parameters, API Versioning, และเอกสาร OpenAPI (Swagger) สำหรับงาน Production"><meta property="og:image" content="https://topkoong.github.io/social-preview"><meta property="og:site_name" content="Toppy's Digital Playground"><meta property="og:locale" content="en_US"><!-- Twitter Card Meta Tags --><!-- These tags control how the page appears when shared on Twitter/X --><meta property="twitter:card" content="summary_large_image"><meta property="twitter:url" content="https://topkoong.github.io/blog/posts/springboot-rest-api-guide/"><meta property="twitter:title" content="🚀 Spring Boot 3 + Lombok: สร้าง CRUD Microservice API ที่สุดคลีนและเร็ว!"><meta property="twitter:description" content="เบื่อโค้ดเยอะ? มาดูวิธีสร้าง RESTful CRUD API ฉบับงานจริงด้วย Spring Boot 3, Lombok, และ Spring Data JPA พร้อมเจาะลึก Path/Query Parameters, API Versioning, และเอกสาร OpenAPI (Swagger) สำหรับงาน Production"><meta property="twitter:image" content="https://topkoong.github.io/social-preview"><meta property="twitter:creator" content="@topkoong"><!-- Additional Meta Tags for PWA and mobile optimization --><meta name="theme-color" content="#8b5cf6"><meta name="msapplication-TileColor" content="#8b5cf6"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><!-- Structured Data for Search Engines --><!-- JSON-LD format that search engines can easily parse --><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","name":"🚀 Spring Boot 3 + Lombok: สร้าง CRUD Microservice API ที่สุดคลีนและเร็ว!","description":"เบื่อโค้ดเยอะ? มาดูวิธีสร้าง RESTful CRUD API ฉบับงานจริงด้วย Spring Boot 3, Lombok, และ Spring Data JPA พร้อมเจาะลึก Path/Query Parameters, API Versioning, และเอกสาร OpenAPI (Swagger) สำหรับงาน Production","url":"https://topkoong.github.io/blog/posts/springboot-rest-api-guide/","author":{"@type":"Person","name":"Theeruttop (Toppy)","url":"https://topkoong.github.io"},"publisher":{"@type":"Person","name":"Theeruttop (Toppy)","url":"https://topkoong.github.io"},"datePublished":"2022-10-16T00:00:00.000Z","dateModified":"2022-10-16T00:00:00.000Z"}</script><!-- Initialize theme before page loads to prevent flash --><!-- This script runs immediately and prevents the flash of wrong theme --><script>
+--><html lang="en"> <head><!-- Basic HTML meta tags --><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><meta name="generator" content="Astro v7.5.0"><!-- Google Fonts for better typography --><!-- Preconnect to Google Fonts for faster loading --><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><!-- Load Geist (Latin text), IBM Plex Sans Thai (Thai text) and JetBrains
+         Mono (labels) fonts --><!-- Using font-display: swap for better performance --><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet"><!-- Performance optimizations --><!-- DNS prefetch for external resources --><link rel="dns-prefetch" href="//fonts.googleapis.com"><link rel="dns-prefetch" href="//fonts.gstatic.com"><!-- Preload critical resources --><link rel="preload" href="/favicon.svg" as="image" type="image/svg+xml"><!-- Primary Meta Tags for SEO --><title>🚀 Spring Boot 3 + Lombok: สร้าง CRUD Microservice API ที่สุดคลีนและเร็ว!</title><meta name="title" content="🚀 Spring Boot 3 + Lombok: สร้าง CRUD Microservice API ที่สุดคลีนและเร็ว!"><meta name="description" content="เบื่อโค้ดเยอะ? มาดูวิธีสร้าง RESTful CRUD API ฉบับงานจริงด้วย Spring Boot 3, Lombok, และ Spring Data JPA พร้อมเจาะลึก Path/Query Parameters, API Versioning, และเอกสาร OpenAPI (Swagger) สำหรับงาน Production"><meta name="keywords" content="software engineer, full-stack development, automation, tutorials, blog, programming, web development"><meta name="author" content="Theeruttop (Toppy)"><meta name="robots" content="index, follow"><meta name="language" content="English"><meta name="revisit-after" content="7 days"><!-- Canonical URL to prevent duplicate content issues --><link rel="canonical" href="https://topkoong.github.io/blog/posts/springboot-rest-api-guide/"><!-- Open Graph / Facebook Meta Tags --><!-- These tags control how the page appears when shared on Facebook --><meta property="og:type" content="article"><meta property="og:url" content="https://topkoong.github.io/blog/posts/springboot-rest-api-guide/"><meta property="og:title" content="🚀 Spring Boot 3 + Lombok: สร้าง CRUD Microservice API ที่สุดคลีนและเร็ว!"><meta property="og:description" content="เบื่อโค้ดเยอะ? มาดูวิธีสร้าง RESTful CRUD API ฉบับงานจริงด้วย Spring Boot 3, Lombok, และ Spring Data JPA พร้อมเจาะลึก Path/Query Parameters, API Versioning, และเอกสาร OpenAPI (Swagger) สำหรับงาน Production"><meta property="og:image" content="https://topkoong.github.io/social-preview"><meta property="og:site_name" content="Toppy's Digital Playground"><meta property="og:locale" content="en_US"><!-- Twitter Card Meta Tags --><!-- These tags control how the page appears when shared on Twitter/X --><meta property="twitter:card" content="summary_large_image"><meta property="twitter:url" content="https://topkoong.github.io/blog/posts/springboot-rest-api-guide/"><meta property="twitter:title" content="🚀 Spring Boot 3 + Lombok: สร้าง CRUD Microservice API ที่สุดคลีนและเร็ว!"><meta property="twitter:description" content="เบื่อโค้ดเยอะ? มาดูวิธีสร้าง RESTful CRUD API ฉบับงานจริงด้วย Spring Boot 3, Lombok, และ Spring Data JPA พร้อมเจาะลึก Path/Query Parameters, API Versioning, และเอกสาร OpenAPI (Swagger) สำหรับงาน Production"><meta property="twitter:image" content="https://topkoong.github.io/social-preview"><meta property="twitter:creator" content="@topkoong"><!-- Additional Meta Tags for PWA and mobile optimization --><meta name="theme-color" content="#8b5cf6"><meta name="msapplication-TileColor" content="#8b5cf6"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><!-- Structured Data for Search Engines --><!-- JSON-LD format that search engines can easily parse --><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","name":"🚀 Spring Boot 3 + Lombok: สร้าง CRUD Microservice API ที่สุดคลีนและเร็ว!","description":"เบื่อโค้ดเยอะ? มาดูวิธีสร้าง RESTful CRUD API ฉบับงานจริงด้วย Spring Boot 3, Lombok, และ Spring Data JPA พร้อมเจาะลึก Path/Query Parameters, API Versioning, และเอกสาร OpenAPI (Swagger) สำหรับงาน Production","url":"https://topkoong.github.io/blog/posts/springboot-rest-api-guide/","author":{"@type":"Person","name":"Theeruttop (Toppy)","url":"https://topkoong.github.io"},"publisher":{"@type":"Person","name":"Theeruttop (Toppy)","url":"https://topkoong.github.io"},"datePublished":"2022-10-16T00:00:00.000Z","dateModified":"2022-10-16T00:00:00.000Z"}</script><!-- Initialize theme before page loads to prevent flash --><!-- This script runs immediately and prevents the flash of wrong theme --><script>
       /**
        * Get the current theme from localStorage or default to dark
        * @returns {string} The current theme ('light' or 'dark')
@@ -38,12 +39,8 @@
       ) {
         localStorage.setItem('theme', 'dark');
       }
-    </script><link rel="stylesheet" href="/_astro/_slug_.7ulllmYg.css">
-<link rel="stylesheet" href="/_astro/2023-year-in-review.CratWVIC.css">
-<style>*{box-sizing:border-box}html{scroll-behavior:smooth;transition:background-color .2s ease-in-out;background-color:#fff;font-display:swap}html.dark{background-color:#000}.animate-fade-in-up,.animate-slide-in-right,.animate-word-by-word,.animate-moving-text,.animate-highlight-mantra,.animate-bounce-in{will-change:transform,opacity;transform:translateZ(0)}body{font-smooth:antialiased;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.prose{max-width:80ch}.prose h1,.prose h2,.prose h3,.prose h4,.prose h5,.prose h6{--tw-text-opacity: 1;color:rgb(17 24 39 / var(--tw-text-opacity, 1))}.prose h1:is(.dark *),.prose h2:is(.dark *),.prose h3:is(.dark *),.prose h4:is(.dark *),.prose h5:is(.dark *),.prose h6:is(.dark *){--tw-text-opacity: 1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.prose h1,.prose h2,.prose h3,.prose h4,.prose h5,.prose h6{margin-top:2em;margin-bottom:1em}.prose p{--tw-text-opacity: 1;color:rgb(55 65 81 / var(--tw-text-opacity, 1))}.prose p:is(.dark *){--tw-text-opacity: 1;color:rgb(209 213 219 / var(--tw-text-opacity, 1))}.prose a{--tw-text-opacity: 1;color:rgb(37 99 235 / var(--tw-text-opacity, 1))}.prose a:is(.dark *){--tw-text-opacity: 1;color:rgb(96 165 250 / var(--tw-text-opacity, 1))}.prose a{text-decoration:underline}.prose a:hover{--tw-text-opacity: 1;color:rgb(30 64 175 / var(--tw-text-opacity, 1))}.prose a:hover:is(.dark *){--tw-text-opacity: 1;color:rgb(147 197 253 / var(--tw-text-opacity, 1))}.prose code{background-color:transparent!important;padding:.2em .4em;border-radius:.25em}.dark .prose code{background-color:transparent!important}.prose pre{padding:1em;border-radius:.5em;overflow-x:auto}.prose img{max-width:100%;height:auto}
-</style><script type="module" src="/_astro/page.BVEYDfkR.js"></script>
-<script>!(function(w,p,f,c){if(!window.crossOriginIsolated && !navigator.serviceWorker) return;c=w[p]=Object.assign(w[p]||{},{"lib":"/~partytown/","debug":false});c[f]=(c[f]||[]).concat(["dataLayer.push"])})(window,'partytown','forward');/* Partytown 0.11.2 - MIT QwikDev */
-const t={preserveBehavior:!1},e=e=>{if("string"==typeof e)return[e,t];const[n,r=t]=e;return[n,{...t,...r}]},n=Object.freeze((t=>{const e=new Set;let n=[];do{Object.getOwnPropertyNames(n).forEach((t=>{"function"==typeof n[t]&&e.add(t)}))}while((n=Object.getPrototypeOf(n))!==Object.prototype);return Array.from(e)})());!function(t,r,o,i,a,s,c,l,d,p,u=t,f){function h(){f||(f=1,"/"==(c=(s.lib||"/~partytown/")+(s.debug?"debug/":""))[0]&&(d=r.querySelectorAll('script[type="text/partytown"]'),i!=t?i.dispatchEvent(new CustomEvent("pt1",{detail:t})):(l=setTimeout(v,(null==s?void 0:s.fallbackTimeout)||1e4),r.addEventListener("pt0",w),a?y(1):o.serviceWorker?o.serviceWorker.register(c+(s.swPath||"partytown-sw.js"),{scope:c}).then((function(t){t.active?y():t.installing&&t.installing.addEventListener("statechange",(function(t){"activated"==t.target.state&&y()}))}),console.error):v())))}function y(e){p=r.createElement(e?"script":"iframe"),t._pttab=Date.now(),e||(p.style.display="block",p.style.width="0",p.style.height="0",p.style.border="0",p.style.visibility="hidden",p.setAttribute("aria-hidden",!0)),p.src=c+"partytown-"+(e?"atomics.js?v=0.11.2":"sandbox-sw.html?"+t._pttab),r.querySelector(s.sandboxParent||"body").appendChild(p)}function v(n,o){for(w(),i==t&&(s.forward||[]).map((function(n){const[r]=e(n);delete t[r.split(".")[0]]})),n=0;n<d.length;n++)(o=r.createElement("script")).innerHTML=d[n].innerHTML,o.nonce=s.nonce,r.head.appendChild(o);p&&p.parentNode.removeChild(p)}function w(){clearTimeout(l)}s=t.partytown||{},i==t&&(s.forward||[]).map((function(r){const[o,{preserveBehavior:i}]=e(r);u=t,o.split(".").map((function(e,r,o){var a;u=u[o[r]]=r+1<o.length?u[o[r]]||(a=o[r+1],n.includes(a)?[]:{}):(()=>{let e=null;if(i){const{methodOrProperty:n,thisObject:r}=((t,e)=>{let n=t;for(let t=0;t<e.length-1;t+=1)n=n[e[t]];return{thisObject:n,methodOrProperty:e.length>0?n[e[e.length-1]]:void 0}})(t,o);"function"==typeof n&&(e=(...t)=>n.apply(r,...t))}return function(){let n;return e&&(n=e(arguments)),(t._ptf=t._ptf||[]).push(o,arguments),n}})()}))})),"complete"==r.readyState?h():(t.addEventListener("DOMContentLoaded",h),t.addEventListener("load",h))}(window,document,navigator,top,window.crossOriginIsolated);;(e=>{e.addEventListener("astro:before-swap",e=>{let r=document.body.querySelector("iframe[src*='/~partytown/']");if(r)e.newDocument.body.append(r)})})(document);</script></head> <!-- Main body with responsive classes and theme support --> <body class="min-h-screen flex flex-col bg-white text-gray-900 dark:bg-black dark:text-white transition-colors duration-200"> <!-- Navigation component --> <!-- 
+    </script><link rel="stylesheet" href="/_astro/BlogPost.Cz3DigOo.css"><link rel="stylesheet" href="/_astro/Layout.DWnW4JKh.css"><script type="module" src="/_astro/page.B9z3XYQ5.js"></script><script>!(function(w,p,f,c){if(!window.crossOriginIsolated && !navigator.serviceWorker) return;c=w[p]=Object.assign(w[p]||{},{"lib":"/~partytown/","debug":false});c[f]=(c[f]||[]).concat(["dataLayer.push"])})(window,'partytown','forward');/* Partytown 1.0.6 - MIT QwikDev */
+!function(){const t=(t,e,r)=>{var n;if(void 0===(r=globalThis)._pttt){r._pttt=null;try{r._pttt=(null===(n=r.trustedTypes)||void 0===n?void 0:n.createPolicy("partytown",{createHTML:t=>t,createScript:t=>t,createScriptURL:t=>t}))||null}catch(t){}}return r._pttt?r._pttt[t](e):e},e={preserveBehavior:!1},r=t=>{if("string"==typeof t)return[t,e];const[r,n=e]=t;return[r,{...e,...n}]},n=Object.freeze((()=>{const t=new Set;let e=[];do{Object.getOwnPropertyNames(e).forEach(r=>{"function"==typeof e[r]&&t.add(r)})}while((e=Object.getPrototypeOf(e))!==Object.prototype);return Array.from(t)})());!function(e,o,i,a,c,s,p,l,d,u,y=e,f){function h(){f||(f=1,"/"==(p=(s.lib||"/~partytown/")+(s.debug?"debug/":""))[0]&&(d=o.querySelectorAll('script[type="text/partytown"]'),a!=e&&function(){try{return!!a.dispatchEvent}catch(t){return!1}}()?a.dispatchEvent(new CustomEvent("pt1",{detail:e})):(0!=(null==s?void 0:s.fallbackTimeout)&&(l=setTimeout(m,(null==s?void 0:s.fallbackTimeout)||1e4),o.addEventListener("pt0",w),o.addEventListener("pt2",m)),c?v(1):i.serviceWorker?i.serviceWorker.register(t("createScriptURL",p+(s.swPath||"partytown-sw.js")),{scope:p}).then(function(t){t?t.active?v():t.installing&&t.installing.addEventListener("statechange",function(t){"activated"==t.target.state&&v()}):m()},function(t){console.error(t),m()}):m())))}function v(r){u=o.createElement(r?"script":"iframe"),e._pttab=Date.now()+Math.round(Math.random()*Number.MAX_SAFE_INTEGER).toString(36),r||(u.style.display="block",u.style.width="0",u.style.height="0",u.style.border="0",u.style.visibility="hidden",u.setAttribute("aria-hidden",!0)),u.src=r?t("createScriptURL",p+"partytown-atomics.js?v=1.0.6"):p+"partytown-sandbox-sw.html?"+e._pttab,o.querySelector(s.sandboxParent||"body").appendChild(u)}function m(){if(w(),a==e){const t=(s.forward||[]).map(r);t.map(function([r]){const n=r.split(".")[0];t.some(function([t,{preserveBehavior:e}]){return e&&(r=n+".",t.startsWith(r));var r})||delete e[n]})}d=o.querySelectorAll('script[type="text/partytown"]');for(let t=0;t<d.length;t++)b(d[t]);"undefined"!=typeof MutationObserver&&new MutationObserver(function(t){t.map(function(t){for(var e=0;e<t.addedNodes.length;e++){var r=t.addedNodes[e];1==r.nodeType&&("SCRIPT"==r.nodeName&&"text/partytown"==r.type?b(r):r.querySelectorAll&&r.querySelectorAll('script[type="text/partytown"]').forEach(b))}})}).observe(o.documentElement,{childList:!0,subtree:!0}),u&&u.parentNode.removeChild(u)}function b(e,r){e.hasAttribute("data-ptworkeronly")||(r=o.createElement("script"),e.src?r.src=t("createScriptURL",e.src):r.innerHTML=t("createHTML",e.innerHTML),r.nonce=s.nonce,e.type+="-x",o.head.appendChild(r))}function w(){clearTimeout(l),o.removeEventListener("pt2",m)}s=e.partytown||{},a==e&&(s.forward||[]).map(function(t){const[o,{preserveBehavior:i}]=r(t);y=e,o.split(".").map(function(t,r,o){var a;y=y[o[r]]=r+1<o.length?y[o[r]]||(a=o[r+1],n.includes(a)?[]:{}):(()=>{let t=null;if(i){const{methodOrProperty:r,thisObject:n}=((t,e)=>{let r=t;for(let t=0;t<e.length-1;t+=1)r=r[e[t]];return{thisObject:r,methodOrProperty:e.length>0?r[e[e.length-1]]:void 0}})(e,o);"function"==typeof r&&(t=(...t)=>r.apply(n,...t))}return"push"==o[r]&&Array.isArray(y)&&y.map(function(t){(e._ptf=e._ptf||[]).push(o,[t])}),function(){let r;return t&&(r=t(arguments)),(e._ptf=e._ptf||[]).push(o,arguments),r}})()})}),"complete"==o.readyState?h():(e.addEventListener("DOMContentLoaded",h),e.addEventListener("load",h))}(window,document,navigator,top,window.crossOriginIsolated)}();;(e=>{e.addEventListener("astro:before-swap",e=>{let r=document.body.querySelector("iframe[src*='/~partytown/']");if(r)e.newDocument.body.append(r)})})(document);</script></head> <!-- Main body with responsive classes and theme support --> <body class="min-h-screen flex flex-col bg-white text-zinc-900 dark:bg-zinc-950 dark:text-white transition-colors duration-200"> <!-- Navigation component --><!-- 
   Navigation Bar Template
   
   This template creates a responsive navigation bar with:
@@ -51,7 +48,7 @@ const t={preserveBehavior:!1},e=e=>{if("string"==typeof e)return[e,t];const[n,r=
   - Theme toggle button on the right
   - Proper spacing and responsive design
   - High z-index to stay above floating elements
---><nav class="border-b border-gray-200 dark:border-gray-800 bg-white dark:bg-black transition-colors duration-200 relative z-50"> <!-- Container with responsive padding and max-width --> <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8"> <!-- Flex container for navigation items and theme toggle --> <div class="flex justify-between items-center h-16">  <section class="flex space-x-4 sm:space-x-8" aria-label="Main navigation"> <a href="/" class="text-gray-600 dark:text-gray-300 hover:text-black dark:hover:text-white transition-colors"> Home </a><a href="/blog" class="text-gray-600 dark:text-gray-300 hover:text-black dark:hover:text-white transition-colors"> Blog </a> </section>  <section aria-label="Theme controls"> <!-- 
+--><nav class="bg-white dark:bg-zinc-950 transition-colors duration-200 relative z-50"> <!-- Full-width container with responsive padding --><div class="px-4 md:px-10"> <!-- Flex container for navigation items and theme toggle --><div class="flex justify-between items-center h-16 md:h-20">  <section class="flex space-x-6 md:space-x-8" aria-label="Main navigation"> <a href="/" class="type-label text-zinc-900 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"> Home </a><a href="/blog" class="type-label text-zinc-900 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"> Blog </a> </section>  <section aria-label="Theme controls"> <!-- 
   Theme Toggle Button Template
   
   This template creates a theme toggle button with:
@@ -59,7 +56,7 @@ const t={preserveBehavior:!1},e=e=>{if("string"==typeof e)return[e,t];const[n,r=
   - Moon icon (visible in dark mode)
   - Proper accessibility attributes
   - Hover effects and transitions
---><button id="theme-toggle" class="rounded-lg p-2 text-gray-400 hover:text-white transition-colors" aria-label="Toggle theme">  <svg id="sun-icon" class="w-5 h-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path> </svg>  <svg id="moon-icon" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path> </svg> </button> <!-- 
+--><button id="theme-toggle" class="rounded-lg p-2 text-zinc-900 hover:text-indigo-600 dark:text-white dark:hover:text-indigo-400 transition-colors" aria-label="Toggle theme">  <svg id="sun-icon" class="w-5 h-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path> </svg>  <svg id="moon-icon" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path> </svg> </button><!-- 
   Theme Toggle JavaScript
   
   This script handles:
@@ -68,7 +65,7 @@ const t={preserveBehavior:!1},e=e=>{if("string"==typeof e)return[e,t];const[n,r=
   - localStorage persistence
   - Click event handling
   - Error handling for missing elements
---> <script type="module">function d(){const n=document.getElementById("theme-toggle"),e=document.getElementById("sun-icon"),t=document.getElementById("moon-icon");if(!n||!e||!t){console.log("Theme toggle elements not found");return}(localStorage.getItem("theme")||"dark")==="light"?(document.documentElement.classList.remove("dark"),e.classList.remove("hidden"),t.classList.add("hidden")):(document.documentElement.classList.add("dark"),e.classList.add("hidden"),t.classList.remove("hidden")),n.addEventListener("click",function(){document.documentElement.classList.contains("dark")?(document.documentElement.classList.remove("dark"),e.classList.remove("hidden"),t.classList.add("hidden"),localStorage.setItem("theme","light")):(document.documentElement.classList.add("dark"),e.classList.add("hidden"),t.classList.remove("hidden"),localStorage.setItem("theme","dark"))})}document.readyState==="loading"?document.addEventListener("DOMContentLoaded",d):d();</script> </section> </div> </div> </nav> <!-- Main content area with responsive container --> <main class="flex-1"> <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8"> <!-- Page content slot -->   <article class="max-w-5xl mx-auto" data-astro-cid-bvzihdzo> <!-- Article header with metadata and styling --> <header class="mb-12" data-astro-cid-bvzihdzo> <div class="animate-fade-in-up" data-astro-cid-bvzihdzo> <!-- Main article title with responsive typography --> <h1 class="text-5xl font-bold text-gray-900 dark:text-white mb-6 leading-tight" data-astro-cid-bvzihdzo> 🚀 Spring Boot 3 + Lombok: สร้าง CRUD Microservice API ที่สุดคลีนและเร็ว! </h1> <!-- Article metadata: date and author --> <section class="flex items-center space-x-4 text-gray-600 dark:text-gray-400" aria-label="Article metadata" data-astro-cid-bvzihdzo> <!-- Publication date with proper datetime attribute --> <time class="text-lg" datetime="2022-10-16T00:00:00.000Z" data-astro-cid-bvzihdzo> October 16, 2022 </time> <!-- Visual separator dot --> <div class="w-2 h-2 bg-purple-500 rounded-full" aria-hidden="true" data-astro-cid-bvzihdzo></div> <!-- Author name --> <address class="text-lg not-italic" data-astro-cid-bvzihdzo>Theeruttop (Toppy)</address> </section> <!-- Article tags (if present) -->  </div> </header> <!-- 
+--><script type="module">function e(){let e=document.getElementById(`theme-toggle`),t=document.getElementById(`sun-icon`),n=document.getElementById(`moon-icon`);!e||!t||!n?console.log(`Theme toggle elements not found`):((localStorage.getItem(`theme`)||`dark`)===`light`?(document.documentElement.classList.remove(`dark`),t.classList.remove(`hidden`),n.classList.add(`hidden`)):(document.documentElement.classList.add(`dark`),t.classList.add(`hidden`),n.classList.remove(`hidden`)),e.addEventListener(`click`,function(){document.documentElement.classList.contains(`dark`)?(document.documentElement.classList.remove(`dark`),t.classList.remove(`hidden`),n.classList.add(`hidden`),localStorage.setItem(`theme`,`light`)):(document.documentElement.classList.add(`dark`),t.classList.add(`hidden`),n.classList.remove(`hidden`),localStorage.setItem(`theme`,`dark`))}))}document.readyState===`loading`?document.addEventListener(`DOMContentLoaded`,e):e();</script> </section> </div> </div> </nav> <!-- Main content area --> <main class="flex-1"> <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">   <article class="max-w-5xl mx-auto" data-astro-cid-tldeq5d5> <!-- Article header with metadata and styling --><header class="mb-12" data-astro-cid-tldeq5d5> <div class="animate-fade-in-up" data-astro-cid-tldeq5d5> <!-- Main article title with responsive typography --><h1 class="text-5xl font-bold text-gray-900 dark:text-white mb-6 leading-tight" data-astro-cid-tldeq5d5> 🚀 Spring Boot 3 + Lombok: สร้าง CRUD Microservice API ที่สุดคลีนและเร็ว! </h1> <!-- Article metadata: date and author --> <section class="flex items-center space-x-4 text-gray-600 dark:text-gray-400" aria-label="Article metadata" data-astro-cid-tldeq5d5> <!-- Publication date with proper datetime attribute --><time class="text-lg" datetime="2022-10-16T00:00:00.000Z" data-astro-cid-tldeq5d5> October 16, 2022 </time> <!-- Visual separator dot --> <div class="w-2 h-2 bg-purple-500 rounded-full" aria-hidden="true" data-astro-cid-tldeq5d5></div> <!-- Author name --> <address class="text-lg not-italic" data-astro-cid-tldeq5d5>Theeruttop (Toppy)</address> </section> <!-- Article tags (if present) -->  </div> </header> <!-- 
       Main content area with Tailwind Typography
       This applies beautiful typography styles to the rendered markdown content
       with full dark/light mode support
@@ -85,7 +82,7 @@ const t={preserveBehavior:!1},e=e=>{if("string"==typeof e)return[e,t];const[n,r=
       prose-hr:border-gray-200 dark:prose-hr:border-gray-700
       prose-table:border-gray-200 dark:prose-table:border-gray-700
       prose-th:border-gray-200 dark:prose-th:border-gray-700
-      prose-td:border-gray-200 dark:prose-td:border-gray-700" data-astro-cid-bvzihdzo> <!-- Rendered markdown content goes here --> <h1 id="-สร้าง-backend-api-ฉบับมืออาชีพด้วย-spring-boot-3-clean-code--best-practice">🚀 สร้าง Backend API ฉบับมืออาชีพด้วย Spring Boot 3 (Clean Code + Best Practice)</h1>
+      prose-td:border-gray-200 dark:prose-td:border-gray-700" data-astro-cid-tldeq5d5> <!-- Rendered markdown content goes here --><h1 id="-สร้าง-backend-api-ฉบับมืออาชีพด้วย-spring-boot-3-clean-code--best-practice">🚀 สร้าง Backend API ฉบับมืออาชีพด้วย Spring Boot 3 (Clean Code + Best Practice)</h1>
 <p><strong>Spring Boot</strong> เป็นเครื่องมือหลักในการสร้าง <strong>Microservice</strong> ที่มีประสิทธิภาพสูง บทความนี้จะแสดงวิธีการสร้าง <strong>RESTful CRUD API</strong> สำหรับจัดการ <strong>Resource “Product”</strong> โดยใช้ <strong>External Libraries</strong> และแนวทางปฏิบัติที่ทันสมัย:</p>
 <ul>
 <li><strong>Lombok:</strong> ลดโค้ด <strong>boilerplate</strong> (โค้ดซ้ำซาก) เช่น Getter/Setter/Constructor</li>
@@ -142,42 +139,42 @@ const t={preserveBehavior:!1},e=e=>{if("string"==typeof e)return[e,t];const[n,r=
 <hr>
 <h2 id="-โครงสร้าง-microservice-4-layer-ทำไมต้องมี-service-layer-best-practice">💡 โครงสร้าง Microservice 4-Layer: ทำไมต้องมี Service Layer? (Best Practice)</h2>
 <p>การสร้าง <strong>Application</strong> ในรูปแบบ <strong>4-Layered Architecture</strong> (Controller, Service, Repository) เป็น <strong>Best Practice</strong> ที่ช่วยให้โค้ดของคุณ <strong>Flexible</strong>, <strong>Maintainable</strong>, และ <strong>Testable</strong> โดยมี <strong>Service Layer</strong> เป็นหัวใจสำคัญที่จัดการ <strong>Business Logic</strong></p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th align="left">Layer</th><th align="left">Component</th><th align="left">หน้าที่ (What it does)</th><th align="left">เหตุผลและ Best Practice</th></tr></thead><tbody><tr><td align="left"><strong>1. Controller (Presentation)</strong></td><td align="left"><code>ProductController</code></td><td align="left">รับ <strong>HTTP Request</strong>, แปลง <strong>JSON</strong> เป็น <strong>Object</strong>, ตรวจสอบ <strong>Validation</strong> เบื้องต้น</td><td align="left"><strong>BP:</strong> ควรมี Logic น้อยที่สุด เพียงแค่รับ Input และส่งต่อให้ Service เท่านั้น</td></tr><tr><td align="left"><strong>2. Service (Business Logic)</strong></td><td align="left"><code>ProductService</code></td><td align="left">จัดการ <strong>Business Logic</strong> ทั้งหมด (เช่น การคำนวณส่วนลด, การตรวจสอบเงื่อนไขสต็อก, Transaction Management) และเรียกใช้ Repository</td><td align="left"><strong>BP:</strong> เป็นหัวใจหลักของ Application ห้าม Controller หรือ Repository เข้าถึงกันโดยตรง ต้องผ่าน Service เสมอ</td></tr><tr><td align="left"><strong>3. Repository (Data Access)</strong></td><td align="left"><code>ProductRepository</code></td><td align="left">ติดต่อกับ <strong>Database</strong> โดยตรง จัดการ <strong>CRUD Operations</strong></td><td align="left"><strong>BP:</strong> เป็น Interface ที่ใช้สื่อสารกับ DB เท่านั้น ห้ามมี Business Logic อยู่ใน Repository</td></tr><tr><td align="left"><strong>4. Model (Data)</strong></td><td align="left"><strong>Entity</strong> &#x26; <strong>DTO</strong></td><td align="left">กำหนดโครงสร้างข้อมูลและควบคุมการรับส่งข้อมูล</td><td align="left"><strong>BP:</strong> <strong>Entity</strong> ใช้ Mapping กับ DB <strong>DTO</strong> ใช้สื่อสารกับ Client แยกกันเพื่อ Clean Code และ Security</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th align="left">Layer</th>
+<th align="left">Component</th>
+<th align="left">หน้าที่ (What it does)</th>
+<th align="left">เหตุผลและ Best Practice</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>1. Controller (Presentation)</strong></td>
+<td align="left"><code>ProductController</code></td>
+<td align="left">รับ <strong>HTTP Request</strong>, แปลง <strong>JSON</strong> เป็น <strong>Object</strong>, ตรวจสอบ <strong>Validation</strong> เบื้องต้น</td>
+<td align="left"><strong>BP:</strong> ควรมี Logic น้อยที่สุด เพียงแค่รับ Input และส่งต่อให้ Service เท่านั้น</td>
+</tr>
+<tr>
+<td align="left"><strong>2. Service (Business Logic)</strong></td>
+<td align="left"><code>ProductService</code></td>
+<td align="left">จัดการ <strong>Business Logic</strong> ทั้งหมด (เช่น การคำนวณส่วนลด, การตรวจสอบเงื่อนไขสต็อก, Transaction Management) และเรียกใช้ Repository</td>
+<td align="left"><strong>BP:</strong> เป็นหัวใจหลักของ Application ห้าม Controller หรือ Repository เข้าถึงกันโดยตรง ต้องผ่าน Service เสมอ</td>
+</tr>
+<tr>
+<td align="left"><strong>3. Repository (Data Access)</strong></td>
+<td align="left"><code>ProductRepository</code></td>
+<td align="left">ติดต่อกับ <strong>Database</strong> โดยตรง จัดการ <strong>CRUD Operations</strong></td>
+<td align="left"><strong>BP:</strong> เป็น Interface ที่ใช้สื่อสารกับ DB เท่านั้น ห้ามมี Business Logic อยู่ใน Repository</td>
+</tr>
+<tr>
+<td align="left"><strong>4. Model (Data)</strong></td>
+<td align="left"><strong>Entity</strong> &#x26; <strong>DTO</strong></td>
+<td align="left">กำหนดโครงสร้างข้อมูลและควบคุมการรับส่งข้อมูล</td>
+<td align="left"><strong>BP:</strong> <strong>Entity</strong> ใช้ Mapping กับ DB <strong>DTO</strong> ใช้สื่อสารกับ Client แยกกันเพื่อ Clean Code และ Security</td>
+</tr>
+</tbody>
+</table>
 <hr>
 <h2 id="-โครงสร้างโปรเจกต์แบบสมบูรณ์">📁 โครงสร้างโปรเจกต์แบบสมบูรณ์</h2>
 <pre class="astro-code astro-code-themes dracula dracula" style="background-color:#282A36;--shiki-dark-bg:#282A36;color:#F8F8F2;--shiki-dark:#F8F8F2; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="plaintext"><code class="language-undefined"><span class="line"><span>spring-boot-product-api/</span></span>
@@ -220,52 +217,52 @@ const t={preserveBehavior:!1},e=e=>{if("string"==typeof e)return[e,t];const[n,r=
 <span class="line"><span>├── docker-compose.yml                           # Multi-container setup</span></span>
 <span class="line"><span>└── README.md</span></span></code></pre>
 <p><strong>คำอธิบายโครงสร้าง:</strong></p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th align="left">โฟลเดอร์/ไฟล์</th><th align="left">หน้าที่</th></tr></thead><tbody><tr><td align="left"><code>controller/</code></td><td align="left">HTTP request handlers และ response formatting</td></tr><tr><td align="left"><code>service/</code></td><td align="left">Business logic layer และ transaction management</td></tr><tr><td align="left"><code>repository/</code></td><td align="left">Database access layer (Spring Data JPA)</td></tr><tr><td align="left"><code>model/</code></td><td align="left">JPA entities (database tables)</td></tr><tr><td align="left"><code>dto/</code></td><td align="left">Data Transfer Objects (API request/response)</td></tr><tr><td align="left"><code>exception/</code></td><td align="left">Custom exceptions และ global error handling</td></tr><tr><td align="left"><code>config/</code></td><td align="left">Application configuration classes</td></tr><tr><td align="left"><code>resources/</code></td><td align="left">Properties files, static resources</td></tr><tr><td align="left"><code>test/</code></td><td align="left">Unit tests และ integration tests</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th align="left">โฟลเดอร์/ไฟล์</th>
+<th align="left">หน้าที่</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>controller/</code></td>
+<td align="left">HTTP request handlers และ response formatting</td>
+</tr>
+<tr>
+<td align="left"><code>service/</code></td>
+<td align="left">Business logic layer และ transaction management</td>
+</tr>
+<tr>
+<td align="left"><code>repository/</code></td>
+<td align="left">Database access layer (Spring Data JPA)</td>
+</tr>
+<tr>
+<td align="left"><code>model/</code></td>
+<td align="left">JPA entities (database tables)</td>
+</tr>
+<tr>
+<td align="left"><code>dto/</code></td>
+<td align="left">Data Transfer Objects (API request/response)</td>
+</tr>
+<tr>
+<td align="left"><code>exception/</code></td>
+<td align="left">Custom exceptions และ global error handling</td>
+</tr>
+<tr>
+<td align="left"><code>config/</code></td>
+<td align="left">Application configuration classes</td>
+</tr>
+<tr>
+<td align="left"><code>resources/</code></td>
+<td align="left">Properties files, static resources</td>
+</tr>
+<tr>
+<td align="left"><code>test/</code></td>
+<td align="left">Unit tests และ integration tests</td>
+</tr>
+</tbody>
+</table>
 <hr>
 <h2 id="️-ขั้นตอนที่-1-การเตรียม-dependencies-pomxml">⚙️ ขั้นตอนที่ 1: การเตรียม Dependencies (pom.xml)</h2>
 <p><strong>Dependencies</strong> คือ <strong>External Libraries</strong> ที่เราเรียกให้ <strong>Project</strong> ของเรานำมาใช้งาน การกำหนดใน <code>pom.xml</code> (สำหรับ Maven) จะทำให้ <strong>Project</strong> รู้ว่าต้อง <strong>Build</strong> และ <strong>Run</strong> โดยใช้โค้ดจาก <strong>Libraries</strong> เหล่านี้</p>
@@ -388,44 +385,44 @@ const t={preserveBehavior:!1},e=e=>{if("string"==typeof e)return[e,t];const[n,r=
 <span class="line"><span style="color:#F8F8F2;--shiki-dark:#F8F8F2">    &#x3C;/</span><span style="color:#FF79C6;--shiki-dark:#FF79C6">build</span><span style="color:#F8F8F2;--shiki-dark:#F8F8F2">></span></span>
 <span class="line"><span style="color:#F8F8F2;--shiki-dark:#F8F8F2">&#x3C;/</span><span style="color:#FF79C6;--shiki-dark:#FF79C6">project</span><span style="color:#F8F8F2;--shiki-dark:#F8F8F2">></span></span></code></pre>
 <p><strong>คำอธิบาย Dependencies สำคัญ:</strong></p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th align="left">Dependency</th><th align="left">ประโยชน์</th></tr></thead><tbody><tr><td align="left"><code>spring-boot-starter-web</code></td><td align="left">สร้าง REST API, รองรับ JSON, Tomcat embedded</td></tr><tr><td align="left"><code>spring-boot-starter-data-jpa</code></td><td align="left">ORM สำหรับติดต่อ Database</td></tr><tr><td align="left"><code>h2</code></td><td align="left">In-memory database (ง่ายสำหรับ Development)</td></tr><tr><td align="left"><code>lombok</code></td><td align="left">Generate Getter/Setter/Constructor อัตโนมัติ</td></tr><tr><td align="left"><code>spring-boot-starter-validation</code></td><td align="left">Validation annotations (@NotNull, @Size, etc.)</td></tr><tr><td align="left"><code>springdoc-openapi</code></td><td align="left">สร้าง Swagger UI documentation</td></tr><tr><td align="left"><code>spring-boot-devtools</code></td><td align="left">Auto-restart เมื่อมีการเปลี่ยนโค้ด</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th align="left">Dependency</th>
+<th align="left">ประโยชน์</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>spring-boot-starter-web</code></td>
+<td align="left">สร้าง REST API, รองรับ JSON, Tomcat embedded</td>
+</tr>
+<tr>
+<td align="left"><code>spring-boot-starter-data-jpa</code></td>
+<td align="left">ORM สำหรับติดต่อ Database</td>
+</tr>
+<tr>
+<td align="left"><code>h2</code></td>
+<td align="left">In-memory database (ง่ายสำหรับ Development)</td>
+</tr>
+<tr>
+<td align="left"><code>lombok</code></td>
+<td align="left">Generate Getter/Setter/Constructor อัตโนมัติ</td>
+</tr>
+<tr>
+<td align="left"><code>spring-boot-starter-validation</code></td>
+<td align="left">Validation annotations (@NotNull, @Size, etc.)</td>
+</tr>
+<tr>
+<td align="left"><code>springdoc-openapi</code></td>
+<td align="left">สร้าง Swagger UI documentation</td>
+</tr>
+<tr>
+<td align="left"><code>spring-boot-devtools</code></td>
+<td align="left">Auto-restart เมื่อมีการเปลี่ยนโค้ด</td>
+</tr>
+</tbody>
+</table>
 <hr>
 <h2 id="️-ขั้นตอนที่-15-configuration-files">⚙️ ขั้นตอนที่ 1.5: Configuration Files</h2>
 <h3 id="151-development-configuration-applicationproperties">1.5.1 Development Configuration: <code>application.properties</code></h3>
@@ -492,36 +489,36 @@ const t={preserveBehavior:!1},e=e=>{if("string"==typeof e)return[e,t];const[n,r=
 <span class="line"><span style="color:#FF79C6;--shiki-dark:#FF79C6">spring.jackson.serialization.write-dates-as-timestamps=</span><span style="color:#F8F8F2;--shiki-dark:#F8F8F2">false</span></span>
 <span class="line"><span style="color:#FF79C6;--shiki-dark:#FF79C6">spring.jackson.time-zone=</span><span style="color:#F8F8F2;--shiki-dark:#F8F8F2">Asia/Bangkok</span></span></code></pre>
 <p><strong>คำอธิบาย Settings สำคัญ:</strong></p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th align="left">Property</th><th align="left">คำอธิบาย</th></tr></thead><tbody><tr><td align="left"><code>ddl-auto=create-drop</code></td><td align="left">สร้างตารางใหม่ทุกครั้งที่รัน (Development เท่านั้น)</td></tr><tr><td align="left"><code>show-sql=true</code></td><td align="left">แสดง SQL queries ที่ถูก execute</td></tr><tr><td align="left"><code>format_sql=true</code></td><td align="left">จัดรูปแบบ SQL ให้อ่านง่าย</td></tr><tr><td align="left"><code>h2.console.enabled=true</code></td><td align="left">เปิดใช้งาน H2 Web Console ที่ <code>/h2-console</code></td></tr><tr><td align="left"><code>include-message=always</code></td><td align="left">แสดง error message ใน response</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th align="left">Property</th>
+<th align="left">คำอธิบาย</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>ddl-auto=create-drop</code></td>
+<td align="left">สร้างตารางใหม่ทุกครั้งที่รัน (Development เท่านั้น)</td>
+</tr>
+<tr>
+<td align="left"><code>show-sql=true</code></td>
+<td align="left">แสดง SQL queries ที่ถูก execute</td>
+</tr>
+<tr>
+<td align="left"><code>format_sql=true</code></td>
+<td align="left">จัดรูปแบบ SQL ให้อ่านง่าย</td>
+</tr>
+<tr>
+<td align="left"><code>h2.console.enabled=true</code></td>
+<td align="left">เปิดใช้งาน H2 Web Console ที่ <code>/h2-console</code></td>
+</tr>
+<tr>
+<td align="left"><code>include-message=always</code></td>
+<td align="left">แสดง error message ใน response</td>
+</tr>
+</tbody>
+</table>
 <h3 id="152-production-configuration-application-prodproperties">1.5.2 Production Configuration: <code>application-prod.properties</code></h3>
 <p>สร้างไฟล์ <code>src/main/resources/application-prod.properties</code>:</p>
 <pre class="astro-code astro-code-themes dracula dracula" style="background-color:#282A36;--shiki-dark-bg:#282A36;color:#F8F8F2;--shiki-dark:#F8F8F2; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="properties"><code class="language-undefined"><span class="line"><span style="color:#6272A4;--shiki-dark:#6272A4"># ===============================</span></span>
@@ -628,52 +625,52 @@ const t={preserveBehavior:!1},e=e=>{if("string"==typeof e)return[e,t];const[n,r=
 <span class="line"><span style="color:#FF79C6;--shiki-dark:#FF79C6">    private</span><span style="color:#8BE9FD;--shiki-light-font-style:italic;--shiki-dark:#8BE9FD;--shiki-dark-font-style:italic"> LocalDateTime</span><span style="color:#F8F8F2;--shiki-dark:#F8F8F2"> updatedAt;</span></span>
 <span class="line"><span style="color:#F8F8F2;--shiki-dark:#F8F8F2">}</span></span></code></pre>
 <p><strong>คำอธิบาย Annotations:</strong></p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th align="left">Annotation</th><th align="left">ความหมาย</th></tr></thead><tbody><tr><td align="left"><code>@Entity</code></td><td align="left">กำหนดให้คลาสนี้เป็น JPA Entity (ตารางใน Database)</td></tr><tr><td align="left"><code>@Table</code></td><td align="left">กำหนดชื่อตารางและ index</td></tr><tr><td align="left"><code>@Id</code></td><td align="left">กำหนดให้ field นี้เป็น Primary Key</td></tr><tr><td align="left"><code>@GeneratedValue</code></td><td align="left">ให้ Database generate ID อัตโนมัติ (Auto-increment)</td></tr><tr><td align="left"><code>@Column</code></td><td align="left">กำหนด properties ของ column (nullable, length, precision)</td></tr><tr><td align="left"><code>@CreationTimestamp</code></td><td align="left">บันทึกเวลาที่สร้างอัตโนมัติ</td></tr><tr><td align="left"><code>@UpdateTimestamp</code></td><td align="left">อัปเดตเวลาแก้ไขอัตโนมัติ</td></tr><tr><td align="left"><code>@Data</code> (Lombok)</td><td align="left">สร้าง Getter, Setter, toString, equals, hashCode</td></tr><tr><td align="left"><code>@Builder</code> (Lombok)</td><td align="left">สร้าง Builder pattern สำหรับสร้าง Object</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th align="left">Annotation</th>
+<th align="left">ความหมาย</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>@Entity</code></td>
+<td align="left">กำหนดให้คลาสนี้เป็น JPA Entity (ตารางใน Database)</td>
+</tr>
+<tr>
+<td align="left"><code>@Table</code></td>
+<td align="left">กำหนดชื่อตารางและ index</td>
+</tr>
+<tr>
+<td align="left"><code>@Id</code></td>
+<td align="left">กำหนดให้ field นี้เป็น Primary Key</td>
+</tr>
+<tr>
+<td align="left"><code>@GeneratedValue</code></td>
+<td align="left">ให้ Database generate ID อัตโนมัติ (Auto-increment)</td>
+</tr>
+<tr>
+<td align="left"><code>@Column</code></td>
+<td align="left">กำหนด properties ของ column (nullable, length, precision)</td>
+</tr>
+<tr>
+<td align="left"><code>@CreationTimestamp</code></td>
+<td align="left">บันทึกเวลาที่สร้างอัตโนมัติ</td>
+</tr>
+<tr>
+<td align="left"><code>@UpdateTimestamp</code></td>
+<td align="left">อัปเดตเวลาแก้ไขอัตโนมัติ</td>
+</tr>
+<tr>
+<td align="left"><code>@Data</code> (Lombok)</td>
+<td align="left">สร้าง Getter, Setter, toString, equals, hashCode</td>
+</tr>
+<tr>
+<td align="left"><code>@Builder</code> (Lombok)</td>
+<td align="left">สร้าง Builder pattern สำหรับสร้าง Object</td>
+</tr>
+</tbody>
+</table>
 <h3 id="22-dto-model-comexampledtoproductdtojava">2.2 DTO Model: <code>com.example.dto.ProductDTO.java</code></h3>
 <p><strong>DTO</strong> (Data Transfer Object) ใช้รับและส่งข้อมูลผ่าน API โดยเฉพาะ</p>
 <p>DTO เป็นคลาสที่ออกแบบมาเพื่อถ่ายโอนข้อมูลระหว่าง Client และ Server ผ่าน API เท่านั้น ช่วยแยก Structure ของข้อมูลที่แสดงออกไปจาก Entity จริงในฐานข้อมูล ทำให้สามารถควบคุมได้ว่าจะส่งข้อมูลส่วนไหนออกไป ซ่อนข้อมูลที่ Sensitive และป้องกันปัญหา Over-fetching หรือ Expose ข้อมูลที่ไม่จำเป็นออกไป</p>
@@ -755,44 +752,44 @@ const t={preserveBehavior:!1},e=e=>{if("string"==typeof e)return[e,t];const[n,r=
 <span class="line"><span style="color:#8BE9FD;--shiki-light-font-style:italic;--shiki-dark:#8BE9FD;--shiki-dark-font-style:italic">    LocalDateTime</span><span style="color:#F8F8F2;--shiki-dark:#F8F8F2"> updatedAt;</span></span>
 <span class="line"><span style="color:#F8F8F2;--shiki-dark:#F8F8F2">}</span></span></code></pre>
 <p><strong>คำอธิบาย Validation Annotations:</strong></p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th align="left">Annotation</th><th align="left">ความหมาย</th></tr></thead><tbody><tr><td align="left"><code>@NotBlank</code></td><td align="left">ห้ามเป็น null, ว่าง, หรือมีแต่ช่องว่าง</td></tr><tr><td align="left"><code>@NotNull</code></td><td align="left">ห้ามเป็น null</td></tr><tr><td align="left"><code>@Size</code></td><td align="left">กำหนดความยาว (min, max)</td></tr><tr><td align="left"><code>@Positive</code></td><td align="left">ต้องเป็นเลขบวก (> 0)</td></tr><tr><td align="left"><code>@Min</code> / <code>@Max</code></td><td align="left">กำหนดค่าต่ำสุด/สูงสุด</td></tr><tr><td align="left"><code>@DecimalMin</code> / <code>@DecimalMax</code></td><td align="left">สำหรับทศนิยม</td></tr><tr><td align="left"><code>@Schema</code></td><td align="left">Swagger documentation</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th align="left">Annotation</th>
+<th align="left">ความหมาย</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>@NotBlank</code></td>
+<td align="left">ห้ามเป็น null, ว่าง, หรือมีแต่ช่องว่าง</td>
+</tr>
+<tr>
+<td align="left"><code>@NotNull</code></td>
+<td align="left">ห้ามเป็น null</td>
+</tr>
+<tr>
+<td align="left"><code>@Size</code></td>
+<td align="left">กำหนดความยาว (min, max)</td>
+</tr>
+<tr>
+<td align="left"><code>@Positive</code></td>
+<td align="left">ต้องเป็นเลขบวก (> 0)</td>
+</tr>
+<tr>
+<td align="left"><code>@Min</code> / <code>@Max</code></td>
+<td align="left">กำหนดค่าต่ำสุด/สูงสุด</td>
+</tr>
+<tr>
+<td align="left"><code>@DecimalMin</code> / <code>@DecimalMax</code></td>
+<td align="left">สำหรับทศนิยม</td>
+</tr>
+<tr>
+<td align="left"><code>@Schema</code></td>
+<td align="left">Swagger documentation</td>
+</tr>
+</tbody>
+</table>
 <hr>
 <h2 id="-ขั้นตอนที่-25-exception-handling">🚨 ขั้นตอนที่ 2.5: Exception Handling</h2>
 <h3 id="251-custom-exception-comexampleexceptionresourcenotfoundexceptionjava">2.5.1 Custom Exception: <code>com.example.exception.ResourceNotFoundException.java</code></h3>
@@ -961,28 +958,28 @@ const t={preserveBehavior:!1},e=e=>{if("string"==typeof e)return[e,t];const[n,r=
 <span class="line"><span style="color:#F8F8F2;--shiki-dark:#F8F8F2">    }</span></span>
 <span class="line"><span style="color:#F8F8F2;--shiki-dark:#F8F8F2">}</span></span></code></pre>
 <p><strong>คำอธิบาย Annotations:</strong></p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th align="left">Annotation</th><th align="left">ความหมาย</th></tr></thead><tbody><tr><td align="left"><code>@RestControllerAdvice</code></td><td align="left">กำหนดให้คลาสนี้เป็น Global Exception Handler สำหรับทุก Controller</td></tr><tr><td align="left"><code>@ExceptionHandler</code></td><td align="left">กำหนด method ที่จัดการ exception ชนิดเฉพาะ</td></tr><tr><td align="left"><code>WebRequest</code></td><td align="left">ให้ข้อมูลเกี่ยวกับ HTTP request ที่เกิด error</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th align="left">Annotation</th>
+<th align="left">ความหมาย</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>@RestControllerAdvice</code></td>
+<td align="left">กำหนดให้คลาสนี้เป็น Global Exception Handler สำหรับทุก Controller</td>
+</tr>
+<tr>
+<td align="left"><code>@ExceptionHandler</code></td>
+<td align="left">กำหนด method ที่จัดการ exception ชนิดเฉพาะ</td>
+</tr>
+<tr>
+<td align="left"><code>WebRequest</code></td>
+<td align="left">ให้ข้อมูลเกี่ยวกับ HTTP request ที่เกิด error</td>
+</tr>
+</tbody>
+</table>
 <hr>
 <h2 id="-ขั้นตอนที่-3-repository-layer">💾 ขั้นตอนที่ 3: Repository Layer</h2>
 <h3 id="31-repository-interface-comexamplerepositoryproductrepositoryjava">3.1 Repository Interface: <code>com.example.repository.ProductRepository.java</code></h3>
@@ -1052,52 +1049,52 @@ const t={preserveBehavior:!1},e=e=>{if("string"==typeof e)return[e,t];const[n,r=
 <span class="line"><span style="color:#8BE9FD;--shiki-light-font-style:italic;--shiki-dark:#8BE9FD;--shiki-dark-font-style:italic">    List</span><span style="color:#F8F8F2;--shiki-dark:#F8F8F2">&#x3C;Product> </span><span style="color:#50FA7B;--shiki-dark:#50FA7B">searchByKeyword</span><span style="color:#F8F8F2;--shiki-dark:#F8F8F2">(@</span><span style="color:#8BE9FD;--shiki-light-font-style:italic;--shiki-dark:#8BE9FD;--shiki-dark-font-style:italic">Param</span><span style="color:#F8F8F2;--shiki-dark:#F8F8F2">(</span><span style="color:#E9F284;--shiki-dark:#E9F284">"</span><span style="color:#F1FA8C;--shiki-dark:#F1FA8C">keyword</span><span style="color:#E9F284;--shiki-dark:#E9F284">"</span><span style="color:#F8F8F2;--shiki-dark:#F8F8F2">) </span><span style="color:#8BE9FD;--shiki-light-font-style:italic;--shiki-dark:#8BE9FD;--shiki-dark-font-style:italic">String</span><span style="color:#FFB86C;--shiki-light-font-style:italic;--shiki-dark:#FFB86C;--shiki-dark-font-style:italic"> keyword</span><span style="color:#F8F8F2;--shiki-dark:#F8F8F2">);</span></span>
 <span class="line"><span style="color:#F8F8F2;--shiki-dark:#F8F8F2">}</span></span></code></pre>
 <p><strong>คำอธิบาย JPA Repository Methods:</strong></p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th align="left">Method Pattern</th><th align="left">SQL ที่ถูกสร้าง</th><th align="left">ตัวอย่าง</th></tr></thead><tbody><tr><td align="left"><code>findBy[Field]</code></td><td align="left"><code>WHERE field = ?</code></td><td align="left"><code>findByName("MacBook")</code></td></tr><tr><td align="left"><code>findBy[Field]Containing</code></td><td align="left"><code>WHERE field LIKE '%?%'</code></td><td align="left"><code>findByNameContaining("Mac")</code></td></tr><tr><td align="left"><code>findBy[Field]Between</code></td><td align="left"><code>WHERE field BETWEEN ? AND ?</code></td><td align="left"><code>findByPriceBetween(1000, 5000)</code></td></tr><tr><td align="left"><code>findBy[Field]LessThan</code></td><td align="left"><code>WHERE field &#x3C; ?</code></td><td align="left"><code>findByStockLessThan(10)</code></td></tr><tr><td align="left"><code>findBy[Field]GreaterThan</code></td><td align="left"><code>WHERE field > ?</code></td><td align="left"><code>findByPriceGreaterThan(1000)</code></td></tr><tr><td align="left"><code>existsBy[Field]</code></td><td align="left"><code>SELECT COUNT(*) WHERE field = ?</code></td><td align="left"><code>existsByName("MacBook")</code></td></tr><tr><td align="left"><code>countBy[Field]</code></td><td align="left"><code>SELECT COUNT(*) WHERE field = ?</code></td><td align="left"><code>countByNameContaining("Mac")</code></td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th align="left">Method Pattern</th>
+<th align="left">SQL ที่ถูกสร้าง</th>
+<th align="left">ตัวอย่าง</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>findBy[Field]</code></td>
+<td align="left"><code>WHERE field = ?</code></td>
+<td align="left"><code>findByName("MacBook")</code></td>
+</tr>
+<tr>
+<td align="left"><code>findBy[Field]Containing</code></td>
+<td align="left"><code>WHERE field LIKE '%?%'</code></td>
+<td align="left"><code>findByNameContaining("Mac")</code></td>
+</tr>
+<tr>
+<td align="left"><code>findBy[Field]Between</code></td>
+<td align="left"><code>WHERE field BETWEEN ? AND ?</code></td>
+<td align="left"><code>findByPriceBetween(1000, 5000)</code></td>
+</tr>
+<tr>
+<td align="left"><code>findBy[Field]LessThan</code></td>
+<td align="left"><code>WHERE field &#x3C; ?</code></td>
+<td align="left"><code>findByStockLessThan(10)</code></td>
+</tr>
+<tr>
+<td align="left"><code>findBy[Field]GreaterThan</code></td>
+<td align="left"><code>WHERE field > ?</code></td>
+<td align="left"><code>findByPriceGreaterThan(1000)</code></td>
+</tr>
+<tr>
+<td align="left"><code>existsBy[Field]</code></td>
+<td align="left"><code>SELECT COUNT(*) WHERE field = ?</code></td>
+<td align="left"><code>existsByName("MacBook")</code></td>
+</tr>
+<tr>
+<td align="left"><code>countBy[Field]</code></td>
+<td align="left"><code>SELECT COUNT(*) WHERE field = ?</code></td>
+<td align="left"><code>countByNameContaining("Mac")</code></td>
+</tr>
+</tbody>
+</table>
 <p><strong>Methods ที่ได้ฟรีจาก JpaRepository:</strong></p>
 <pre class="astro-code astro-code-themes dracula dracula" style="background-color:#282A36;--shiki-dark-bg:#282A36;color:#F8F8F2;--shiki-dark:#F8F8F2; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="java"><code class="language-undefined"><span class="line"><span style="color:#6272A4;--shiki-dark:#6272A4">// Create/Update</span></span>
 <span class="line"><span style="color:#8BE9FD;--shiki-light-font-style:italic;--shiki-dark:#8BE9FD;--shiki-dark-font-style:italic">Product</span><span style="color:#50FA7B;--shiki-dark:#50FA7B"> save</span><span style="color:#F8F8F2;--shiki-dark:#F8F8F2">(</span><span style="color:#8BE9FD;--shiki-light-font-style:italic;--shiki-dark:#8BE9FD;--shiki-dark-font-style:italic">Product</span><span style="color:#F8F8F2;--shiki-dark:#F8F8F2"> product)</span></span>
@@ -1329,36 +1326,36 @@ const t={preserveBehavior:!1},e=e=>{if("string"==typeof e)return[e,t];const[n,r=
 <span class="line"><span style="color:#F8F8F2;--shiki-dark:#F8F8F2">    }</span></span>
 <span class="line"><span style="color:#F8F8F2;--shiki-dark:#F8F8F2">}</span></span></code></pre>
 <p><strong>คำอธิบาย Annotations:</strong></p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th align="left">Annotation</th><th align="left">ความหมาย</th></tr></thead><tbody><tr><td align="left"><code>@Service</code></td><td align="left">กำหนดให้คลาสนี้เป็น Service Component</td></tr><tr><td align="left"><code>@RequiredArgsConstructor</code> (Lombok)</td><td align="left">สร้าง Constructor สำหรับ final fields (Dependency Injection)</td></tr><tr><td align="left"><code>@Slf4j</code> (Lombok)</td><td align="left">สร้าง Logger อัตโนมัติ (ใช้ <code>log.info()</code>, <code>log.error()</code>)</td></tr><tr><td align="left"><code>@Transactional</code></td><td align="left">ห่อ method ด้วย database transaction</td></tr><tr><td align="left"><code>@Transactional(readOnly = true)</code></td><td align="left">Optimize สำหรับ read operations</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th align="left">Annotation</th>
+<th align="left">ความหมาย</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>@Service</code></td>
+<td align="left">กำหนดให้คลาสนี้เป็น Service Component</td>
+</tr>
+<tr>
+<td align="left"><code>@RequiredArgsConstructor</code> (Lombok)</td>
+<td align="left">สร้าง Constructor สำหรับ final fields (Dependency Injection)</td>
+</tr>
+<tr>
+<td align="left"><code>@Slf4j</code> (Lombok)</td>
+<td align="left">สร้าง Logger อัตโนมัติ (ใช้ <code>log.info()</code>, <code>log.error()</code>)</td>
+</tr>
+<tr>
+<td align="left"><code>@Transactional</code></td>
+<td align="left">ห่อ method ด้วย database transaction</td>
+</tr>
+<tr>
+<td align="left"><code>@Transactional(readOnly = true)</code></td>
+<td align="left">Optimize สำหรับ read operations</td>
+</tr>
+</tbody>
+</table>
 <hr>
 <h2 id="-ขั้นตอนที่-5-controller-layer">🌐 ขั้นตอนที่ 5: Controller Layer</h2>
 <h3 id="51-controller-implementation-comexamplecontrollerproductcontrollerjava">5.1 Controller Implementation: <code>com.example.controller.ProductController.java</code></h3>
@@ -1687,89 +1684,89 @@ const t={preserveBehavior:!1},e=e=>{if("string"==typeof e)return[e,t];const[n,r=
 <span class="line"><span style="color:#F8F8F2;--shiki-dark:#F8F8F2">    }</span></span>
 <span class="line"><span style="color:#F8F8F2;--shiki-dark:#F8F8F2">}</span></span></code></pre>
 <p><strong>สรุป HTTP Methods ใน Controller:</strong></p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th align="left">Method</th><th align="left">Endpoint</th><th align="left">Description</th><th align="left">Request Body</th><th align="left">Response</th></tr></thead><tbody><tr><td align="left">POST</td><td align="left"><code>/api/v1/products</code></td><td align="left">สร้าง product ใหม่</td><td align="left">ProductDTO</td><td align="left">ProductResponseDTO (201)</td></tr><tr><td align="left">GET</td><td align="left"><code>/api/v1/products</code></td><td align="left">ดึง products ทั้งหมด (paginated)</td><td align="left">-</td><td align="left">Page<productresponsedto> (200)</productresponsedto></td></tr><tr><td align="left">GET</td><td align="left"><code>/api/v1/products/{id}</code></td><td align="left">ดึง product ตาม ID</td><td align="left">-</td><td align="left">ProductResponseDTO (200)</td></tr><tr><td align="left">GET</td><td align="left"><code>/api/v1/products/search</code></td><td align="left">ค้นหา products</td><td align="left">Query params</td><td align="left">List<productresponsedto> (200)</productresponsedto></td></tr><tr><td align="left">GET</td><td align="left"><code>/api/v1/products/low-stock</code></td><td align="left">ดึง products ที่สต็อกต่ำ</td><td align="left">Query params</td><td align="left">List<productresponsedto> (200)</productresponsedto></td></tr><tr><td align="left">GET</td><td align="left"><code>/api/v1/products/count</code></td><td align="left">นับจำนวน products</td><td align="left">-</td><td align="left">{total: number} (200)</td></tr><tr><td align="left">PUT</td><td align="left"><code>/api/v1/products/{id}</code></td><td align="left">อัปเดต product</td><td align="left">ProductDTO</td><td align="left">ProductResponseDTO (200)</td></tr><tr><td align="left">PATCH</td><td align="left"><code>/api/v1/products/{id}/stock</code></td><td align="left">อัปเดตเฉพาะ stock</td><td align="left">Query params</td><td align="left">ProductResponseDTO (200)</td></tr><tr><td align="left">DELETE</td><td align="left"><code>/api/v1/products/{id}</code></td><td align="left">ลบ product</td><td align="left">-</td><td align="left">No content (204)</td></tr><tr><td align="left">DELETE</td><td align="left"><code>/api/v1/products</code></td><td align="left">ลบหลาย products</td><td align="left">Query params</td><td align="left">Delete summary (200)</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th align="left">Method</th>
+<th align="left">Endpoint</th>
+<th align="left">Description</th>
+<th align="left">Request Body</th>
+<th align="left">Response</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">POST</td>
+<td align="left"><code>/api/v1/products</code></td>
+<td align="left">สร้าง product ใหม่</td>
+<td align="left">ProductDTO</td>
+<td align="left">ProductResponseDTO (201)</td>
+</tr>
+<tr>
+<td align="left">GET</td>
+<td align="left"><code>/api/v1/products</code></td>
+<td align="left">ดึง products ทั้งหมด (paginated)</td>
+<td align="left">-</td>
+<td align="left">Page<productresponsedto> (200)</productresponsedto></td>
+</tr>
+<tr>
+<td align="left">GET</td>
+<td align="left"><code>/api/v1/products/{id}</code></td>
+<td align="left">ดึง product ตาม ID</td>
+<td align="left">-</td>
+<td align="left">ProductResponseDTO (200)</td>
+</tr>
+<tr>
+<td align="left">GET</td>
+<td align="left"><code>/api/v1/products/search</code></td>
+<td align="left">ค้นหา products</td>
+<td align="left">Query params</td>
+<td align="left">List<productresponsedto> (200)</productresponsedto></td>
+</tr>
+<tr>
+<td align="left">GET</td>
+<td align="left"><code>/api/v1/products/low-stock</code></td>
+<td align="left">ดึง products ที่สต็อกต่ำ</td>
+<td align="left">Query params</td>
+<td align="left">List<productresponsedto> (200)</productresponsedto></td>
+</tr>
+<tr>
+<td align="left">GET</td>
+<td align="left"><code>/api/v1/products/count</code></td>
+<td align="left">นับจำนวน products</td>
+<td align="left">-</td>
+<td align="left">{total: number} (200)</td>
+</tr>
+<tr>
+<td align="left">PUT</td>
+<td align="left"><code>/api/v1/products/{id}</code></td>
+<td align="left">อัปเดต product</td>
+<td align="left">ProductDTO</td>
+<td align="left">ProductResponseDTO (200)</td>
+</tr>
+<tr>
+<td align="left">PATCH</td>
+<td align="left"><code>/api/v1/products/{id}/stock</code></td>
+<td align="left">อัปเดตเฉพาะ stock</td>
+<td align="left">Query params</td>
+<td align="left">ProductResponseDTO (200)</td>
+</tr>
+<tr>
+<td align="left">DELETE</td>
+<td align="left"><code>/api/v1/products/{id}</code></td>
+<td align="left">ลบ product</td>
+<td align="left">-</td>
+<td align="left">No content (204)</td>
+</tr>
+<tr>
+<td align="left">DELETE</td>
+<td align="left"><code>/api/v1/products</code></td>
+<td align="left">ลบหลาย products</td>
+<td align="left">Query params</td>
+<td align="left">Delete summary (200)</td>
+</tr>
+</tbody>
+</table>
 <hr>
 <h2 id="-ขั้นตอนที่-6-openapi-configuration-optional">📝 ขั้นตอนที่ 6: OpenAPI Configuration (Optional)</h2>
 <h3 id="61-openapi-config-comexampleconfigopenapiconfigjava">6.1 OpenAPI Config: <code>com.example.config.OpenApiConfig.java</code></h3>
@@ -3138,16 +3135,16 @@ const t={preserveBehavior:!1},e=e=>{if("string"==typeof e)return[e,t];const[n,r=
   - Navigation links
   - Social media links with icons
   - Copyright notice
---><footer class="border-t border-gray-200 dark:border-gray-800 bg-white dark:bg-black transition-colors duration-200"> <!-- Main footer content container --> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8"> <!-- Three-column responsive grid --> <div class="grid grid-cols-1 md:grid-cols-3 gap-8"> <!-- About Section --> <section> <h3 class="text-lg font-semibold mb-4">About</h3> <p class="text-gray-900 dark:text-white">
+--><footer class="border-t border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 transition-colors duration-200"> <!-- Main footer content container --><div class="max-w-[70rem] mx-auto px-4 md:px-10 py-12"> <!-- Three-column responsive grid --><div class="grid grid-cols-1 md:grid-cols-3 gap-10 text-[0.9375rem] leading-6"> <!-- About Section --><section> <h3 class="type-label text-zinc-600 dark:text-zinc-400 mb-4">About</h3> <p class="text-zinc-900 dark:text-white">
 Just a laid-back software engineer who loves automating boring stuff,
           diving into data, and poking around APIs to make cool things happen.
           Living the Windows/Linux/Mac life because one OS is never enough. Made
           by Toppy with ☕️ and occasional bursts of energy.
-</p> </section> <!-- Links Section --> <section> <h3 class="text-lg font-semibold mb-4">Links</h3> <nav aria-label="Footer navigation"> <ul class="space-y-2"> <!-- Blog link --> <li> <a href="/blog" class="text-gray-900 dark:text-white dark:hover:text-white transition-colors">
+</p> </section> <!-- Links Section --> <section> <h3 class="type-label text-zinc-600 dark:text-zinc-400 mb-4">Links</h3> <nav aria-label="Footer navigation"> <ul class="space-y-2"> <!-- Blog link --><li> <a href="/blog" class="text-zinc-900 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
 Blog
-</a> </li> </ul> </nav> </section> <!-- Social Section --> <section> <h3 class="text-lg font-semibold mb-4">Connect</h3> <!-- Email contact --> <address class="mb-4 not-italic"> <a href="mailto:theeruttop@gmail.com" class="text-gray-900 dark:text-white hover:text-purple-600 dark:hover:text-purple-400 transition-colors flex items-center"> <svg class="h-5 w-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path> </svg>
+</a> </li> </ul> </nav> </section> <!-- Social Section --> <section> <h3 class="type-label text-zinc-600 dark:text-zinc-400 mb-4">Connect</h3> <!-- Email contact --> <address class="mb-4 not-italic"> <a href="mailto:theeruttop@gmail.com" class="text-zinc-900 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors flex items-center"> <svg class="h-5 w-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path> </svg>
 theeruttop@gmail.com
-</a> </address> <!-- Social media links --> <nav aria-label="Social media links" class="flex space-x-4"> <!-- GitHub link with icon --> <a href="https://github.com/topkoong" target="_blank" rel="noopener noreferrer" class="text-gray-900 dark:text-white hover:text-purple-600 dark:hover:text-purple-400 transition-colors" aria-label="GitHub Profile"> <span class="sr-only">GitHub</span> <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"> <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"></path> </svg> </a> <!-- X/Twitter link with icon --> <a href="https://x.com/toptheerut" target="_blank" rel="noopener noreferrer" class="text-gray-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors" aria-label="X/Twitter Profile"> <span class="sr-only">X/Twitter</span> <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"> <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path> </svg> </a> </nav> </section> </div> <!-- Copyright notice --> <div class="mt-8 pt-8 border-t border-gray-200 dark:border-gray-800 text-center text-gray-500 dark:text-gray-400"> <p>&copy; 2025 Theeruttop (Toppy). All rights reserved.</p> </div> </div> </footer>  </body><!-- Global styles for consistent theming and transitions --></html> <!-- 
+</a> </address> <!-- Social media links --> <nav aria-label="Social media links" class="flex space-x-4"> <!-- GitHub link with icon --><a href="https://github.com/topkoong" target="_blank" rel="noopener noreferrer" class="text-zinc-900 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors" aria-label="GitHub Profile"> <span class="sr-only">GitHub</span> <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"> <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"></path> </svg> </a> <!-- X/Twitter link with icon --> <a href="https://x.com/toptheerut" target="_blank" rel="noopener noreferrer" class="text-zinc-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors" aria-label="X/Twitter Profile"> <span class="sr-only">X/Twitter</span> <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"> <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path> </svg> </a> </nav> </section> </div> <!-- Copyright notice --> <div class="mt-10 type-label text-zinc-600 dark:text-zinc-400"> <p>&copy; 2026 Theeruttop (Toppy). All rights reserved.</p> </div> </div> </footer> </body><!-- Global styles for consistent theming and transitions --> </html><!-- 
   Mermaid Diagram Rendering Script
   
   This script handles the initialization and rendering of Mermaid diagrams
@@ -3161,7 +3158,7 @@ theeruttop@gmail.com
   
   The script uses MutationObserver to detect theme changes and re-renders
   all diagrams with the appropriate theme colors.
---> <script type="module" src="/_astro/BlogPost.astro_astro_type_script_index_0_lang.CkYko0z9.js"></script> <!-- 
+--><script type="module" src="/_astro/BlogPost.astro_astro_type_script_index_0_lang.DCER97Jd.js"></script><!-- 
   Blog Post Styles
   
   This style section contains all the CSS for blog post rendering including:
@@ -3173,4 +3170,4 @@ theeruttop@gmail.com
   - Dark/light mode color schemes
   
   The styles are organized into logical sections for maintainability.
---> 
+-->
