@@ -205,6 +205,10 @@ The site supports both dark and light modes with:
 - **Persistence**: Theme choice saved in localStorage
 - **No Flash**: Theme applied before page render
 
+Fonts, colours, the type scale and how the homepage motion works are
+documented in [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md), with a table of which file
+to open for each kind of change.
+
 ## 🚀 Deployment
 
 ### Automated Deployment (GitHub Pages)
@@ -453,6 +457,7 @@ import Layout from '../layouts/Layout.astro';
 
 - **README.md**: This file - project overview and quick start
 - **ARCHITECTURE.md**: Detailed technical architecture and build process
+- **DESIGN_SYSTEM.md**: Design tokens, components, motion and a where-to-change-what handoff
 - **CONTRIBUTING.md**: Development guidelines and code standards
 - **BLOG_GUIDE.md**: Blog post structure and content guidelines
 - **SEO_GUIDE.md**: Comprehensive SEO implementation and optimization guide
