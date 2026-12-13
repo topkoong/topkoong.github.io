@@ -54,6 +54,8 @@ topkoong.github.io/
 │   │   ├── Navbar.astro      # Navigation with theme toggle
 │   │   ├── Footer.astro      # Site footer with contact info
 │   │   ├── BlogCard.astro    # Blog post preview cards
+│   │   ├── HeroBackdrop.astro # Animated backdrop behind the homepage intro
+│   │   ├── WordMarquee.astro # Drifting band of words on the homepage
 │   │   ├── ThemeToggle.astro # Dark/light mode toggle
 │   │   └── *Pure.astro       # Animation components
 │   ├── layouts/              # Page layouts

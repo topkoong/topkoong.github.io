@@ -1,1177 +1,192 @@
 ---
 /**
- * Homepage - Personal Portfolio Landing Page
+ * Homepage
  *
- * This is the main landing page for the personal portfolio website.
- * Features include:
- * - Animated hero section with typing effects
- * - Recent blog posts showcase
- * - Social media links
- * - Responsive design with dark mode support
- * - Floating particle animations
+ * The landing page of the site. It is laid out as four full-width sections:
+ *
+ * 1. Intro        - Greeting and a short note about the site, over a slow
+ *                   animated backdrop (HeroBackdrop)
+ * 2. "I like to"  - A drifting band of words (WordMarquee)
+ * 3. Recent Posts - The three newest blog posts as a list
+ * 4. Let's Connect - Links to GitHub and X
+ *
+ * The navigation bar and footer come from the shared Layout.
  *
  * @file src/pages/index.astro
  * @author Theeruttop (Top)
- * @version 1.0.0
+ * @version 2.0.0
  */
 
 // Layout and Component Imports
 import Layout from '../layouts/Layout.astro';
-import BlogCard from '../components/BlogCard.astro';
-import GradualSpacing from '../components/GradualSpacing.astro';
-import TypingEffect from '../components/TypingEffect.astro';
-import StaggeredFade from '../components/StaggeredFade.astro';
-import RotateWords from '../components/RotateWords.astro';
+import HeroBackdrop from '../components/HeroBackdrop.astro';
+import WordMarquee from '../components/WordMarquee.astro';
+// Shared blog post loader (also used by the /api JSON feed)
+import { getPublishedPosts } from '../lib/posts';
 
-/**
- * Frontmatter interface for blog post metadata
- * Defines the structure of frontmatter data extracted from markdown files
- */
-interface Frontmatter {
-  title: string; // Blog post title
-  date: string; // Publication date (ISO format)
-  description: string; // Post description/summary
-  published?: boolean; // Optional visibility control (defaults to true)
-}
+/** Number of posts shown on the homepage */
+const RECENT_POST_COUNT = 3;
 
-/**
- * Markdown module interface
- * Represents the structure of imported markdown files
- */
-interface MarkdownModule {
-  frontmatter: Frontmatter;
-  Content: any; // Astro's compiled markdown content
-}
-
-/**
- * Blog Posts Processing Pipeline
- *
- * This section handles the complete blog post processing workflow:
- * 1. Import all markdown files from the blog/posts directory
- * 2. Extract frontmatter and content
- * 3. Generate URL slugs from file paths
- * 4. Filter published posts
- * 5. Sort by date (newest first)
- * 6. Limit to 3 most recent posts for homepage display
- */
-
-// Import all markdown files from blog posts directory
-const posts = await Promise.all(
-  Object.entries(
-    import.meta.glob<{ frontmatter: Frontmatter }>('./blog/posts/*.md')
-  ).map(async ([path, resolver]) => {
-    const post = await resolver();
-    return {
-      ...post,
-      // Generate clean URL slug from file path
-      slug: path.replace('./blog/posts/', '').replace('.md', ''),
-    };
-  })
+// Published posts come back sorted newest first
+const recentPosts = (await getPublishedPosts(Astro.site)).slice(
+  0,
+  RECENT_POST_COUNT
 );
 
-// Filter posts based on published status
-// Posts are published by default unless explicitly set to false
-const publishedPosts = posts.filter(
-  (post) => post.frontmatter.published !== false
-);
+/**
+ * Format a post date as "30 Dec 2024"
+ * A fixed locale and time zone keep the output the same on every build machine
+ */
+const dateFormatter = new Intl.DateTimeFormat('en-GB', {
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
 
-// Sort posts chronologically and select the 3 most recent for homepage
-const sortedPosts = publishedPosts
-  .sort(
-    (a, b) =>
-      new Date(b.frontmatter.date).getTime() -
-      new Date(a.frontmatter.date).getTime()
-  )
-  .slice(0, 3);
+/** Words shown in the "I like to" marquee */
+const likeToWords = ['Tinker', 'Ask', 'Try', 'Learn', 'Build', 'Break', 'Share'];
+
+/** Shared classes for small body copy */
+const bodyClass = 'text-[0.9375rem] leading-6 text-zinc-600 dark:text-zinc-400';
+/** Shared classes for small uppercase text links */
+const linkClass =
+  'type-label underline underline-offset-4 text-zinc-900 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors';
 ---
 
-<!-- 
-  ===========================================
-  PAGE LAYOUT CONFIGURATION
-  ===========================================
-  
-  SEO and Meta Configuration:
-  - title: Primary page title for search engines and browser tabs
-  - description: Meta description for search engine snippets
-  - keywords: SEO keywords for content discovery
+<!--
+  fullWidth lets this page manage its own section widths, so the backdrop
+  and the marquee band can run edge to edge.
 -->
 <Layout
   title="Toppy's Digital Playground"
-  description='Software Engineer sharing insights on full-stack development, automation, and scaling knowledge through practical tutorials and thoughts.'
+  description='The public notebook of Top (Theerut), a software engineer writing down what he is learning along the way.'
   keywords='software engineer, full-stack development, automation, tutorials, blog, programming, web development, Theeruttop, Toppy'
+  fullWidth
 >
-  <!-- 
+  <!--
     ===========================================
-    PAGE BACKGROUND AND VISUAL EFFECTS
+    INTRO
     ===========================================
-    
-    This section creates the immersive background experience:
-    - Full-screen gradient overlay with dark mode support
-    - Floating particle animation system
-    - Layered z-index management for proper stacking
+    `isolate` keeps the backdrop (z-index: -1) inside this section.
   -->
-  
-  <!-- Page Container with Background Effects -->
-  <div class='relative'>
-    <!-- 
-      Background Gradient Overlay
-      - Fixed positioning covers entire viewport
-      - Subtle gradient with transparency for readability
-      - Dark mode variants for theme switching
-      - Lowest z-index to stay behind content
-    -->
-    <div
-      class='fixed inset-0 bg-linear-to-br from-purple-50/30 via-blue-50/20 to-pink-50/30 dark:from-purple-900/10 dark:via-blue-900/5 dark:to-pink-900/10 z-0'
-    >
+  <header
+    class='relative isolate flex flex-col items-center gap-8 px-4 pt-12 pb-20 text-center md:gap-10 md:px-10 md:pt-24 md:pb-28'
+  >
+    <HeroBackdrop />
+
+    <div class='flex flex-col items-center gap-4'>
+      <h1 class='type-display text-zinc-900 dark:text-white'>Hey, I'm Top.</h1>
+      <p class='type-label text-indigo-700 dark:text-indigo-300'>Theerut</p>
     </div>
 
-    <!-- 
-      Floating Particles Animation System
-      - 50 individual particles with unique animations
-      - Fixed positioning for viewport coverage
-      - Pointer events disabled to prevent interaction interference
-      - Layered above background but below content
-    -->
-    <div
-      class='fixed inset-0 particles-container overflow-hidden pointer-events-none z-1'
+    <p class='type-display-3 max-w-[44rem] text-zinc-700 dark:text-zinc-200'>
+      A software engineer who is still learning, and writing it down along the
+      way.
+    </p>
+
+    <p
+      class='max-w-[32.5rem] text-[0.9375rem] leading-6 text-zinc-700 dark:text-zinc-200'
     >
-      <!-- Increased density - 50 particles -->
-      <div class='particle'></div><div class='particle'></div><div
-        class='particle'
-      >
-      </div><div class='particle'></div><div class='particle'></div>
-      <div class='particle'></div><div class='particle'></div><div
-        class='particle'
-      >
-      </div><div class='particle'></div><div class='particle'></div>
-      <div class='particle'></div><div class='particle'></div><div
-        class='particle'
-      >
-      </div><div class='particle'></div><div class='particle'></div>
-      <div class='particle'></div><div class='particle'></div><div
-        class='particle'
-      >
-      </div><div class='particle'></div><div class='particle'></div>
-      <div class='particle'></div><div class='particle'></div><div
-        class='particle'
-      >
-      </div><div class='particle'></div><div class='particle'></div>
-      <div class='particle'></div><div class='particle'></div><div
-        class='particle'
-      >
-      </div><div class='particle'></div><div class='particle'></div>
-      <div class='particle'></div><div class='particle'></div><div
-        class='particle'
-      >
-      </div><div class='particle'></div><div class='particle'></div>
-      <div class='particle'></div><div class='particle'></div><div
-        class='particle'
-      >
-      </div><div class='particle'></div><div class='particle'></div>
-      <div class='particle'></div><div class='particle'></div><div
-        class='particle'
-      >
-      </div><div class='particle'></div><div class='particle'></div>
-      <div class='particle'></div><div class='particle'></div><div
-        class='particle'
-      >
-      </div><div class='particle'></div><div class='particle'></div>
+      This is my public notebook. I write down what I'm learning, the mistakes
+      I make along the way, and the occasional thing that finally clicked. If
+      any of it helps you too, even better.
+    </p>
+  </header>
+
+  <!--
+    ===========================================
+    "I LIKE TO" WORD BAND
+    ===========================================
+  -->
+  <section
+    class='flex flex-col items-center gap-8 border-y border-zinc-200 py-10 text-center dark:border-zinc-800 md:py-14'
+  >
+    <p class='type-label text-zinc-600 dark:text-zinc-400'>I like to</p>
+
+    <WordMarquee words={likeToWords} highlight='Learn' />
+
+    <p class:list={['max-w-[32.5rem] px-4', bodyClass]}>
+      Most of what's here started as a question I couldn't answer. I try
+      things, take notes, and share them in case someone else is stuck on the
+      same thing.
+    </p>
+  </section>
+
+  <!--
+    ===========================================
+    RECENT POSTS
+    ===========================================
+  -->
+  <section
+    class='mx-auto flex w-full max-w-[70rem] flex-col gap-6 px-4 py-14 md:px-10 md:py-24'
+  >
+    <div class='flex items-end justify-between gap-6'>
+      <h2 class='type-display-2 text-zinc-900 dark:text-white'>Recent Posts</h2>
+      <a href='/blog' class:list={['whitespace-nowrap', linkClass]}>
+        More stuff
+      </a>
     </div>
 
-    <!-- 
-      ===========================================
-      PAGE CONTENT CONTAINER
-      ===========================================
-      
-      Note: <main> element is provided by Layout.astro
-      This div provides additional styling and z-index layering
-      - Responsive container with max-width constraint
-      - Proper z-index layering above background effects
-      - Horizontal padding for mobile responsiveness
-    -->
-    <div class='relative z-20 max-w-5xl mx-auto px-4'>
-      <!-- 
-        ===========================================
-        HERO SECTION - INTRODUCTION & BRANDING
-        ===========================================
-        
-        Semantic Structure:
-        - <header>: Site introduction and branding
-        - <h1>: Primary page heading (SEO critical)
-        - Progressive enhancement with animations
-        - Accessible markup with proper heading hierarchy
-      -->
-      <header class='py-12 text-center relative overflow-hidden mb-12'>
-        <!-- 
-          Hero Content Container
-          - Vertical spacing between content blocks
-          - Responsive design considerations
-        -->
-        <div class='relative space-y-6'>
-          <!-- 
-            Primary Branding Section
-            - Main name/title with animated typography
-            - Secondary name with typing effect
-            - Proper heading hierarchy (h1)
-          -->
-          <div class='text-center'>
-            <!-- Primary heading with gradient text effect -->
-            <h1 class='mb-8'>
-              <GradualSpacing
-                text="Hey, I'm Top."
-                className='text-7xl md:text-8xl font-black tracking-tight leading-tight md:leading-none standout-title'
-              />
-            </h1>
-
-            <!-- Secondary name with typing animation -->
-            <div class='mt-4'>
-              <TypingEffect
-                text='Theerut'
-                className='text-3xl text-purple-600 dark:text-purple-400 font-medium tracking-wide'
-                speed={120}
-                showCursor={false}
-              />
-            </div>
-          </div>
-
-          <!-- 
-            Professional Title Section
-            - Animated word-by-word reveal
-            - Professional description with staggered timing
-            - Color-coded for visual hierarchy
-          -->
-          <div class='text-center'>
-            <StaggeredFade
-              words={[
-                'Software',
-                'Engineer.',
-                'Building',
-                'the',
-                'Full',
-                'Stack,',
-                'Mastering',
-                'Automation,',
-                'and',
-                'Scaling',
-                'Knowledge.',
-              ]}
-              className='text-xl md:text-2xl text-blue-600 dark:text-blue-400 font-medium leading-relaxed md:leading-8 max-w-4xl mx-auto'
-              delay={0.1}
-            />
-          </div>
-
-          <!-- 
-            Personal Description Section
-            - Rotating action words for dynamic content
-            - Personal narrative and value proposition
-            - Accessible text with proper contrast
-          -->
-          <div class='text-center space-y-6'>
-            <div
-              class='text-gray-700 dark:text-gray-200 leading-relaxed text-xl max-w-3xl mx-auto px-8 py-6'
-            >
-              <p class='mb-6'>
-                Welcome to my digital space. I'm a developer who enjoys
-                navigating both the <span
-                  class='text-blue-600 dark:text-blue-400 font-semibold'
-                  >Frontend experience</span
-                >
-                and the complexity of <span
-                  class='text-purple-600 dark:text-purple-400 font-semibold'
-                  >Backend services</span
-                >. This site serves as my public notebook where I dump random
-                thoughts and sometimes share stuff that might actually help you.
-              </p>
-
-              <div class='my-8'>
-                <RotateWords
-                  words={[
-                    'automate',
-                    'innovate',
-                    'create',
-                    'build',
-                    'scale',
-                    'learn',
-                    'teach',
-                    'solve',
-                    'optimize',
-                    'deploy',
-                  ]}
-                  className='text-2xl font-semibold'
-                  duration={3}
-                />
+    <ul class='border-b border-zinc-200 dark:border-zinc-800'>
+      {
+        recentPosts.map((post) => (
+          <li>
+            <article class='flex flex-col gap-2 border-t border-zinc-200 py-6 dark:border-zinc-800 md:flex-row md:gap-10 md:py-8'>
+              <time
+                datetime={post.date}
+                class='type-label w-36 flex-none text-zinc-600 dark:text-zinc-400 md:pt-3'
+              >
+                {dateFormatter.format(new Date(post.date))}
+              </time>
+              <div class='flex flex-col gap-2'>
+                <h3 class='text-[1.25rem] leading-8 font-medium tracking-[-0.01em] md:text-[1.5rem] md:leading-9'>
+                  <a
+                    href={`/blog/${post.slug}`}
+                    class='text-zinc-900 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors'
+                  >
+                    {post.title}
+                  </a>
+                </h3>
+                <p class:list={['max-w-[45rem]', bodyClass]}>
+                  {post.description}
+                </p>
               </div>
+            </article>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
 
-              <p class='text-lg text-gray-700 dark:text-gray-200 italic'>
-                I'm dedicated to writing efficient scripts and code that
-                eliminate repetitive work, and I share the practical tools and
-                techniques I use to make development easier.
-              </p>
-            </div>
-          </div>
-        </div>
-      </header>
-
-      <!-- 
-        ===========================================
-        RECENT BLOG POSTS SHOWCASE
-        ===========================================
-        
-        Semantic Structure:
-        - <section>: Distinct content area for blog posts
-        - <h2>: Secondary heading (proper hierarchy)
-        - <article>: Individual blog post entries
-        - Responsive grid layout with accessibility considerations
-      -->
-      <section class='py-8'>
-        <!-- 
-          Section Header with Navigation
-          - Animated fade-in for progressive enhancement
-          - Clear section title with proper heading hierarchy
-          - Call-to-action link to full blog listing
-        -->
-        <div class='animate-fade-in-up' style='animation-delay: 400ms'>
-          <div class='flex justify-between items-baseline mb-8'>
-            <h2 class='text-4xl font-bold text-gray-900 dark:text-white'>
-              Recent Posts
-            </h2>
-            <a
-              href='/blog'
-              class='group flex items-center text-lg text-gray-600 dark:text-gray-400
-            hover:text-purple-600 dark:hover:text-purple-400 transition-colors'
-            >
-              More stuff
-              <svg
-                class='w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform'
-                fill='none'
-                stroke='currentColor'
-                viewBox='0 0 24 24'
-              >
-                <path
-                  stroke-linecap='round'
-                  stroke-linejoin='round'
-                  stroke-width='2'
-                  d='M17 8l4 4m0 0l-4 4m4-4H3'></path>
-              </svg>
-            </a>
-          </div>
-
-          <!-- 
-            Blog Posts Grid
-            - Responsive grid layout (1 col mobile, 2 tablet, 3 desktop)
-            - Individual articles with staggered animations
-            - Semantic <article> elements for each post
-          -->
-          <div class='grid gap-8 md:grid-cols-2 lg:grid-cols-3'>
-            {
-              sortedPosts.map((post, index) => (
-                <article
-                  class='animate-fade-in-up'
-                  style={`animation-delay: ${600 + index * 100}ms`}
-                >
-                  <BlogCard
-                    title={post.frontmatter.title}
-                    description={post.frontmatter.description}
-                    date={new Date(post.frontmatter.date).toLocaleDateString()}
-                    slug={post.slug}
-                  />
-                </article>
-              ))
-            }
-          </div>
-        </div>
-      </section>
-
-      <!-- 
-        ===========================================
-        SOCIAL MEDIA LINKS & CONTACT
-        ===========================================
-        
-        Semantic Structure:
-        - <section>: Distinct content area for social links
-        - <h3>: Tertiary heading (proper hierarchy)
-        - <nav>: Navigation element for external links
-        - Accessible social media icons with proper labels
-      -->
-      <section class='py-8'>
-        <div class='animate-fade-in-up' style='animation-delay: 800ms'>
-          <div class='text-center'>
-            <h3 class='text-2xl font-bold text-gray-900 dark:text-white mb-6'>
-              Let's Connect
-            </h3>
-            <nav
-              class='flex justify-center space-x-8'
-              aria-label='Social media links'
-            >
-              <a
-                href='https://github.com/topkoong'
-                target='_blank'
-                rel='noopener noreferrer'
-                class='group flex items-center justify-center w-12 h-12 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-purple-100 dark:hover:bg-purple-900 hover:text-purple-600 dark:hover:text-purple-400 transition-all duration-300 hover:scale-110'
-              >
-                <span class='sr-only'>GitHub</span>
-                <svg class='h-6 w-6' fill='currentColor' viewBox='0 0 24 24'>
-                  <path
-                    d='M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z'
-                  ></path>
-                </svg>
-              </a>
-              <a
-                href='https://x.com/toptheerut'
-                target='_blank'
-                rel='noopener noreferrer'
-                class='group flex items-center justify-center w-12 h-12 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-blue-100 dark:hover:bg-blue-900 hover:text-blue-600 dark:hover:text-blue-400 transition-all duration-300 hover:scale-110'
-              >
-                <span class='sr-only'>Twitter/X</span>
-                <svg class='h-6 w-6' fill='currentColor' viewBox='0 0 24 24'>
-                  <path
-                    d='M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z'
-                  ></path>
-                </svg>
-              </a>
-            </nav>
-          </div>
-        </div>
-      </section>
-    </div>
-  </div>
-
-  <!-- 
+  <!--
     ===========================================
-    STYLESHEET - ANIMATIONS & VISUAL EFFECTS
+    LET'S CONNECT
     ===========================================
-    
-    This stylesheet contains:
-    - CSS animations for progressive enhancement
-    - Responsive design utilities
-    - Dark mode support
-    - Performance optimizations
-    - Accessibility considerations
   -->
-  <style>
-    /* 
-      ===========================================
-      BASE ANIMATIONS
-      ===========================================
-      
-      Core animation keyframes for page elements:
-      - Fade-in-up: Standard entrance animation
-      - Typewriter: Text typing effect
-      - Blink-caret: Cursor blinking animation
-    */
-    @keyframes fade-in-up {
-      from {
-        opacity: 0;
-        transform: translateY(30px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .animate-fade-in-up {
-      animation: fade-in-up 0.8s ease-out forwards;
-      opacity: 0;
-    }
-
-    /* ===== TYPEWRITER EFFECT ===== */
-    @keyframes typewriter {
-      from {
-        width: 0;
-      }
-      to {
-        width: 100%;
-      }
-    }
-
-    @keyframes blink-caret {
-      from,
-      to {
-        border-color: transparent;
-      }
-      50% {
-        border-color: #8b5cf6;
-      }
-    }
-
-    .typewriter-text {
-      overflow: hidden;
-      border-right: 3px solid #8b5cf6;
-      white-space: nowrap;
-      animation:
-        typewriter 2s steps(20, end),
-        blink-caret 0.75s step-end infinite;
-      animation-delay: 0.5s;
-      animation-fill-mode: both;
-    }
-
-    /* ===== SLIDE IN ANIMATIONS ===== */
-    @keyframes slide-in-right {
-      from {
-        opacity: 0;
-        transform: translateX(50px);
-      }
-      to {
-        opacity: 1;
-        transform: translateX(0);
-      }
-    }
-
-    .animate-slide-in-right {
-      animation: slide-in-right 0.8s ease-out forwards;
-      opacity: 0;
-    }
-
-    /* ===== WORD BY WORD ANIMATION ===== */
-    @keyframes word-by-word {
-      from {
-        opacity: 0;
-        transform: translateY(20px) scale(0.9);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
-
-    .animate-word-by-word {
-      display: inline-block;
-      animation: word-by-word 0.6s ease-out forwards;
-      opacity: 0;
-      margin-right: 0.5em;
-    }
-
-    /* ===== MOVING TEXT ANIMATION ===== */
-    @keyframes moving-text {
-      0% {
-        opacity: 0;
-        transform: translateX(-30px) translateY(20px);
-        filter: blur(3px);
-      }
-      50% {
-        opacity: 0.8;
-        transform: translateX(0) translateY(0);
-        filter: blur(0);
-      }
-      100% {
-        opacity: 1;
-        transform: translateX(0) translateY(0);
-        filter: blur(0);
-      }
-    }
-
-    .animate-moving-text {
-      animation: moving-text 1.2s ease-out forwards;
-      opacity: 0;
-    }
-
-    /* ===== HIGHLIGHT TEXT EFFECTS ===== */
-    @keyframes highlight-text {
-      0% {
-        background: linear-gradient(90deg, transparent, transparent);
-        background-size: 0% 100%;
-      }
-      50% {
-        background: linear-gradient(
-          90deg,
-          rgba(139, 92, 246, 0.2),
-          rgba(59, 130, 246, 0.2)
-        );
-        background-size: 100% 100%;
-      }
-      100% {
-        background: linear-gradient(
-          90deg,
-          rgba(139, 92, 246, 0.1),
-          rgba(59, 130, 246, 0.1)
-        );
-        background-size: 100% 100%;
-      }
-    }
-
-    .highlight-text {
-      background: linear-gradient(
-        90deg,
-        rgba(139, 92, 246, 0.1),
-        rgba(59, 130, 246, 0.1)
-      );
-      background-size: 100% 100%;
-      padding: 0.2em 0.4em;
-      border-radius: 0.3em;
-      font-weight: 600;
-      animation: highlight-text 2s ease-out forwards;
-    }
-
-    /* ===== MANTRA HIGHLIGHT ===== */
-    @keyframes highlight-mantra {
-      0% {
-        opacity: 0;
-        transform: scale(0.8);
-        background: transparent;
-      }
-      50% {
-        opacity: 1;
-        transform: scale(1.05);
-        background: linear-gradient(
-          135deg,
-          rgba(139, 92, 246, 0.1),
-          rgba(236, 72, 153, 0.1)
-        );
-      }
-      100% {
-        opacity: 1;
-        transform: scale(1);
-        background: linear-gradient(
-          135deg,
-          rgba(139, 92, 246, 0.05),
-          rgba(236, 72, 153, 0.05)
-        );
-      }
-    }
-
-    .animate-highlight-mantra {
-      display: inline-block;
-      padding: 0.5em 1em;
-      border-radius: 0.5em;
-      border: 2px solid rgba(139, 92, 246, 0.3);
-      animation: highlight-mantra 1.5s ease-out forwards;
-      opacity: 0;
-    }
-
-    /* ===== BOUNCE IN ANIMATION ===== */
-    @keyframes bounce-in {
-      0% {
-        opacity: 0;
-        transform: scale(0.3) translateY(-20px);
-      }
-      50% {
-        opacity: 1;
-        transform: scale(1.1) translateY(0);
-      }
-      100% {
-        opacity: 1;
-        transform: scale(1) translateY(0);
-      }
-    }
-
-    .animate-bounce-in {
-      animation: bounce-in 0.6s ease-out forwards;
-      opacity: 0;
-    }
-
-    /* ===== RESPONSIVE DESIGN ===== */
-    @media (max-width: 768px) {
-      .typewriter-text {
-        font-size: 2.5rem;
-      }
-
-      .animate-slide-in-right {
-        font-size: 1.5rem;
-      }
-
-      .animate-word-by-word {
-        font-size: 1.25rem;
-      }
-
-      .skill-badge {
-        padding: 0.5rem 1rem;
-        font-size: 0.875rem;
-      }
-    }
-
-    /* ===== SUBTLE MOTION EFFECTS ===== */
-    .animate-moving-text:hover {
-      transform: translateY(-2px);
-      transition: transform 0.3s ease;
-    }
-
-    blockquote:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-      transition: all 0.3s ease;
-    }
-
-    .highlight-text {
-      position: relative;
-      transition: all 0.3s ease;
-    }
-
-    .highlight-text:hover {
-      color: #8b5cf6;
-      transform: scale(1.02);
-    }
-
-    /* ===== PERFORMANCE OPTIMIZATIONS ===== */
-    .animate-fade-in-up,
-    .animate-slide-in-right,
-    .animate-word-by-word,
-    .animate-moving-text,
-    .animate-highlight-mantra,
-    .animate-bounce-in {
-      will-change: transform, opacity;
-    }
-
-    /* ===== FLOATING PARTICLES ===== */
-    .particles-container {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      overflow: hidden;
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .particle {
-      position: absolute;
-      width: 8px;
-      height: 8px;
-      background: linear-gradient(45deg, #8b5cf6, #3b82f6, #ec4899);
-      border-radius: 50%;
-      opacity: 0;
-      animation: float 15s infinite linear;
-      box-shadow:
-        0 0 15px rgba(139, 92, 246, 0.6),
-        0 0 25px rgba(59, 130, 246, 0.4),
-        0 0 35px rgba(236, 72, 153, 0.3),
-        0 0 45px rgba(139, 92, 246, 0.2);
-      filter: blur(0.5px);
-    }
-
-    /* Enhanced particles for light mode - variety of beautiful colors */
-    .particle:nth-child(odd) {
-      background: linear-gradient(45deg, #a855f7, #3b82f6, #f59e0b);
-      box-shadow:
-        0 0 12px rgba(168, 85, 247, 0.5),
-        0 0 20px rgba(59, 130, 246, 0.3),
-        0 0 28px rgba(245, 158, 11, 0.2);
-    }
-
-    .particle:nth-child(3n) {
-      background: linear-gradient(45deg, #ec4899, #8b5cf6, #06b6d4);
-      box-shadow:
-        0 0 10px rgba(236, 72, 153, 0.4),
-        0 0 18px rgba(139, 92, 246, 0.3),
-        0 0 26px rgba(6, 182, 212, 0.2);
-    }
-
-    .particle:nth-child(5n) {
-      background: linear-gradient(45deg, #f97316, #ec4899, #8b5cf6);
-      box-shadow:
-        0 0 14px rgba(249, 115, 22, 0.4),
-        0 0 22px rgba(236, 72, 153, 0.3),
-        0 0 30px rgba(139, 92, 246, 0.2);
-    }
-
-    .particle:nth-child(7n) {
-      background: linear-gradient(45deg, #10b981, #3b82f6, #f59e0b);
-      box-shadow:
-        0 0 16px rgba(16, 185, 129, 0.4),
-        0 0 24px rgba(59, 130, 246, 0.3),
-        0 0 32px rgba(245, 158, 11, 0.2);
-    }
-
-    .particle:nth-child(1) {
-      left: 10%;
-      animation-delay: 2s;
-      animation-duration: 20s;
-    }
-
-    .particle:nth-child(2) {
-      left: 20%;
-      animation-delay: 4s;
-      animation-duration: 18s;
-    }
-
-    .particle:nth-child(3) {
-      left: 30%;
-      animation-delay: 6s;
-      animation-duration: 22s;
-    }
-
-    .particle:nth-child(4) {
-      left: 40%;
-      animation-delay: 6s;
-      animation-duration: 16s;
-    }
-
-    .particle:nth-child(5) {
-      left: 50%;
-      animation-delay: 8s;
-      animation-duration: 24s;
-    }
-
-    .particle:nth-child(6) {
-      left: 60%;
-      animation-delay: 10s;
-      animation-duration: 19s;
-    }
-
-    .particle:nth-child(7) {
-      left: 70%;
-      animation-delay: 12s;
-      animation-duration: 21s;
-    }
-
-    .particle:nth-child(8) {
-      left: 80%;
-      animation-delay: 14s;
-      animation-duration: 17s;
-    }
-
-    .particle:nth-child(9) {
-      left: 90%;
-      animation-delay: 16s;
-      animation-duration: 23s;
-    }
-
-    .particle:nth-child(10) {
-      left: 15%;
-      animation-delay: 1s;
-      animation-duration: 25s;
-    }
-
-    .particle:nth-child(11) {
-      left: 25%;
-      animation-delay: 3s;
-      animation-duration: 15s;
-    }
-
-    .particle:nth-child(12) {
-      left: 35%;
-      animation-delay: 5s;
-      animation-duration: 20s;
-    }
-
-    .particle:nth-child(13) {
-      left: 45%;
-      animation-delay: 7s;
-      animation-duration: 18s;
-    }
-
-    .particle:nth-child(14) {
-      left: 55%;
-      animation-delay: 9s;
-      animation-duration: 22s;
-    }
-
-    .particle:nth-child(15) {
-      left: 65%;
-      animation-delay: 11s;
-      animation-duration: 16s;
-    }
-
-    .particle:nth-child(16) {
-      left: 75%;
-      animation-delay: 13s;
-      animation-duration: 24s;
-    }
-
-    .particle:nth-child(17) {
-      left: 85%;
-      animation-delay: 15s;
-      animation-duration: 19s;
-    }
-
-    .particle:nth-child(18) {
-      left: 95%;
-      animation-delay: 17s;
-      animation-duration: 21s;
-    }
-
-    .particle:nth-child(19) {
-      left: 5%;
-      animation-delay: 19s;
-      animation-duration: 17s;
-    }
-
-    .particle:nth-child(20) {
-      left: 12%;
-      animation-delay: 21s;
-      animation-duration: 23s;
-    }
-
-    /* Additional particles for higher density */
-    .particle:nth-child(21) {
-      left: 8%;
-      animation-delay: 1.5s;
-      animation-duration: 18s;
-    }
-    .particle:nth-child(22) {
-      left: 18%;
-      animation-delay: 3.5s;
-      animation-duration: 22s;
-    }
-    .particle:nth-child(23) {
-      left: 28%;
-      animation-delay: 5.5s;
-      animation-duration: 16s;
-    }
-    .particle:nth-child(24) {
-      left: 38%;
-      animation-delay: 7.5s;
-      animation-duration: 24s;
-    }
-    .particle:nth-child(25) {
-      left: 48%;
-      animation-delay: 9.5s;
-      animation-duration: 19s;
-    }
-    .particle:nth-child(26) {
-      left: 58%;
-      animation-delay: 11.5s;
-      animation-duration: 21s;
-    }
-    .particle:nth-child(27) {
-      left: 68%;
-      animation-delay: 13.5s;
-      animation-duration: 17s;
-    }
-    .particle:nth-child(28) {
-      left: 78%;
-      animation-delay: 15.5s;
-      animation-duration: 23s;
-    }
-    .particle:nth-child(29) {
-      left: 88%;
-      animation-delay: 17.5s;
-      animation-duration: 20s;
-    }
-    .particle:nth-child(30) {
-      left: 98%;
-      animation-delay: 19.5s;
-      animation-duration: 18s;
-    }
-    .particle:nth-child(31) {
-      left: 3%;
-      animation-delay: 2.5s;
-      animation-duration: 25s;
-    }
-    .particle:nth-child(32) {
-      left: 13%;
-      animation-delay: 4.5s;
-      animation-duration: 15s;
-    }
-    .particle:nth-child(33) {
-      left: 23%;
-      animation-delay: 6.5s;
-      animation-duration: 22s;
-    }
-    .particle:nth-child(34) {
-      left: 33%;
-      animation-delay: 8.5s;
-      animation-duration: 16s;
-    }
-    .particle:nth-child(35) {
-      left: 43%;
-      animation-delay: 10.5s;
-      animation-duration: 24s;
-    }
-    .particle:nth-child(36) {
-      left: 53%;
-      animation-delay: 12.5s;
-      animation-duration: 19s;
-    }
-    .particle:nth-child(37) {
-      left: 63%;
-      animation-delay: 14.5s;
-      animation-duration: 21s;
-    }
-    .particle:nth-child(38) {
-      left: 73%;
-      animation-delay: 16.5s;
-      animation-duration: 17s;
-    }
-    .particle:nth-child(39) {
-      left: 83%;
-      animation-delay: 18.5s;
-      animation-duration: 23s;
-    }
-    .particle:nth-child(40) {
-      left: 93%;
-      animation-delay: 20.5s;
-      animation-duration: 20s;
-    }
-    .particle:nth-child(41) {
-      left: 7%;
-      animation-delay: 1.2s;
-      animation-duration: 18s;
-    }
-    .particle:nth-child(42) {
-      left: 17%;
-      animation-delay: 3.2s;
-      animation-duration: 22s;
-    }
-    .particle:nth-child(43) {
-      left: 27%;
-      animation-delay: 5.2s;
-      animation-duration: 16s;
-    }
-    .particle:nth-child(44) {
-      left: 37%;
-      animation-delay: 7.2s;
-      animation-duration: 24s;
-    }
-    .particle:nth-child(45) {
-      left: 47%;
-      animation-delay: 9.2s;
-      animation-duration: 19s;
-    }
-    .particle:nth-child(46) {
-      left: 57%;
-      animation-delay: 11.2s;
-      animation-duration: 21s;
-    }
-    .particle:nth-child(47) {
-      left: 67%;
-      animation-delay: 13.2s;
-      animation-duration: 17s;
-    }
-    .particle:nth-child(48) {
-      left: 77%;
-      animation-delay: 15.2s;
-      animation-duration: 23s;
-    }
-    .particle:nth-child(49) {
-      left: 87%;
-      animation-delay: 17.2s;
-      animation-duration: 20s;
-    }
-    .particle:nth-child(50) {
-      left: 97%;
-      animation-delay: 19.2s;
-      animation-duration: 18s;
-    }
-
-    @keyframes float {
-      0% {
-        transform: translateY(100vh) rotate(0deg) scale(0.8);
-        opacity: 0;
-      }
-      5% {
-        opacity: 0;
-      }
-      10% {
-        opacity: 0.8;
-        transform: translateY(95vh) rotate(36deg) scale(1);
-      }
-      50% {
-        opacity: 1;
-        transform: translateY(50vh) rotate(180deg) scale(1.1);
-      }
-      90% {
-        opacity: 0.8;
-        transform: translateY(5vh) rotate(324deg) scale(1);
-      }
-      95% {
-        opacity: 0;
-      }
-      100% {
-        transform: translateY(-100px) rotate(360deg) scale(0.8);
-        opacity: 0;
-      }
-    }
-
-    /* ===== STANDOUT TITLE THAT MATCHES BACKGROUND ===== */
-    .standout-title {
-      background: linear-gradient(135deg, #8b5cf6, #3b82f6, #ec4899);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      color: transparent;
-      font-weight: 900;
-      letter-spacing: -0.03em;
-      line-height: 0.9;
-      text-shadow: 0 4px 8px rgba(139, 92, 246, 0.3);
-      animation: standout-glow 3s ease-in-out infinite alternate;
-      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
-    }
-
-    .dark .standout-title {
-      background: linear-gradient(135deg, #a78bfa, #60a5fa, #f472b6);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      color: transparent;
-      text-shadow: 0 4px 8px rgba(167, 139, 250, 0.4);
-    }
-
-    @keyframes standout-glow {
-      0% {
-        filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1)) brightness(1);
-      }
-      100% {
-        filter: drop-shadow(0 4px 8px rgba(139, 92, 246, 0.2)) brightness(1.1);
-      }
-    }
-
-    /* Fallback for browsers that don't support background-clip: text */
-    @supports not (-webkit-background-clip: text) {
-      .standout-title {
-        background: none;
-        color: #8b5cf6;
-        -webkit-text-fill-color: initial;
-      }
-
-      .dark .standout-title {
-        color: #a78bfa;
-        -webkit-text-fill-color: initial;
-      }
-    }
-
-    /* ===== THE VERGE INSPIRED DESIGN ===== */
-    .verge-title {
-      color: #000000;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.1;
-    }
-
-    .dark .verge-title {
-      color: #ffffff;
-    }
-
-    /* Clean, minimal hover effects like The Verge */
-    .verge-card {
-      background: #ffffff;
-      border: 1px solid #e5e5e5;
-      transition: all 0.2s ease;
-    }
-
-    .dark .verge-card {
-      background: #000000;
-      border: 1px solid #333333;
-    }
-
-    .verge-card:hover {
-      border-color: #000000;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-    }
-
-    .dark .verge-card:hover {
-      border-color: #ffffff;
-      box-shadow: 0 4px 12px rgba(255, 255, 255, 0.1);
-    }
-
-    /* The Verge typography */
-    .verge-text {
-      color: #000000;
-      font-weight: 400;
-      line-height: 1.6;
-    }
-
-    .dark .verge-text {
-      color: #ffffff;
-    }
-
-    .verge-text-secondary {
-      color: #666666;
-    }
-
-    .dark .verge-text-secondary {
-      color: #999999;
-    }
-  </style>
+  <section
+    class='flex flex-col items-center gap-8 border-t border-zinc-200 px-4 py-16 text-center dark:border-zinc-800 md:px-10 md:py-28'
+  >
+    <h2 class='type-display text-zinc-900 dark:text-white'>Let's Connect</h2>
+
+    <nav class='flex items-center gap-10' aria-label='Social media links'>
+      <a
+        href='https://github.com/topkoong'
+        target='_blank'
+        rel='noopener noreferrer'
+        class={linkClass}
+      >
+        GitHub
+      </a>
+      <a
+        href='https://x.com/toptheerut'
+        target='_blank'
+        rel='noopener noreferrer'
+        class={linkClass}
+        aria-label='X (Twitter)'
+      >
+        X
+      </a>
+    </nav>
+  </section>
 </Layout>

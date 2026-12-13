@@ -38,19 +38,19 @@ const navItems = [
   - High z-index to stay above floating elements
 -->
 <nav
-  class='border-b border-gray-200 dark:border-gray-800 bg-white dark:bg-black transition-colors duration-200 relative z-50'
+  class='bg-white dark:bg-zinc-950 transition-colors duration-200 relative z-50'
 >
-  <!-- Container with responsive padding and max-width -->
-  <div class='max-w-5xl mx-auto px-4 sm:px-6 lg:px-8'>
+  <!-- Full-width container with responsive padding -->
+  <div class='px-4 md:px-10'>
     <!-- Flex container for navigation items and theme toggle -->
-    <div class='flex justify-between items-center h-16'>
+    <div class='flex justify-between items-center h-16 md:h-20'>
       {/* Navigation links section */}
-      <section class='flex space-x-4 sm:space-x-8' aria-label='Main navigation'>
+      <section class='flex space-x-6 md:space-x-8' aria-label='Main navigation'>
         {
           navItems.map((item) => (
             <a
               href={item.href}
-              class='text-gray-600 dark:text-gray-300 hover:text-black dark:hover:text-white transition-colors'
+              class='type-label text-zinc-900 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors'
             >
               {item.label}
             </a>

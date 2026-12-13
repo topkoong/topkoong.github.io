@@ -10,7 +10,7 @@
  * - Comprehensive SEO meta tags (Open Graph, Twitter Cards, structured data)
  * - Dark/light mode theme switching with flash prevention
  * - Responsive design with Tailwind CSS
- * - Google Fonts integration (Inter + JetBrains Mono)
+ * - Google Fonts integration (Geist, IBM Plex Sans Thai, JetBrains Mono)
  * - Automatic theme initialization
  * - Social media preview support
  *
@@ -37,6 +37,7 @@ interface Props {
   modifiedTime?: string; // Optional modified time for articles (ISO format)
   author?: string; // Optional author name for structured data
   keywords?: string; // Optional keywords for SEO meta tags
+  fullWidth?: boolean; // Optional: let the page manage its own width (full-bleed sections)
 }
 
 /**
@@ -53,6 +54,7 @@ const {
   modifiedTime,
   author = 'Theeruttop (Toppy)',
   keywords = 'software engineer, full-stack development, automation, tutorials, blog, programming, web development',
+  fullWidth = false,
 } = Astro.props;
 
 /**
@@ -114,10 +116,11 @@ const structuredData = {
     <!-- Preconnect to Google Fonts for faster loading -->
     <link rel='preconnect' href='https://fonts.googleapis.com' />
     <link rel='preconnect' href='https://fonts.gstatic.com' crossorigin />
-    <!-- Load Inter (body text) and JetBrains Mono (code) fonts -->
+    <!-- Load Geist (Latin text), IBM Plex Sans Thai (Thai text) and JetBrains
+         Mono (labels) fonts -->
     <!-- Using font-display: swap for better performance -->
     <link
-      href='https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600;700&display=swap'
+      href='https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap'
       rel='stylesheet'
     />
 
@@ -215,17 +218,24 @@ const structuredData = {
 
   <!-- Main body with responsive classes and theme support -->
   <body
-    class='min-h-screen flex flex-col bg-white text-gray-900 dark:bg-black dark:text-white transition-colors duration-200'
+    class='min-h-screen flex flex-col bg-white text-zinc-900 dark:bg-zinc-950 dark:text-white transition-colors duration-200'
   >
     <!-- Navigation component -->
     <Navbar />
 
-    <!-- Main content area with responsive container -->
+    <!-- Main content area -->
     <main class='flex-1'>
-      <section class='max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8'>
-        <!-- Page content slot -->
-        <slot />
-      </section>
+      {
+        fullWidth ? (
+          /* Full-width pages lay out their own sections (e.g. the homepage) */
+          <slot />
+        ) : (
+          /* Default: centered responsive container */
+          <section class='max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8'>
+            <slot />
+          </section>
+        )
+      }
     </main>
 
     <!-- Footer component -->

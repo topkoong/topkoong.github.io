@@ -34,16 +34,16 @@ const currentYear = new Date().getFullYear();
   - Copyright notice
 -->
 <footer
-  class='border-t border-gray-200 dark:border-gray-800 bg-white dark:bg-black transition-colors duration-200'
+  class='border-t border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 transition-colors duration-200'
 >
   <!-- Main footer content container -->
-  <div class='max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8'>
+  <div class='max-w-[70rem] mx-auto px-4 md:px-10 py-12'>
     <!-- Three-column responsive grid -->
-    <div class='grid grid-cols-1 md:grid-cols-3 gap-8'>
+    <div class='grid grid-cols-1 md:grid-cols-3 gap-10 text-[0.9375rem] leading-6'>
       <!-- About Section -->
       <section>
-        <h3 class='text-lg font-semibold mb-4'>About</h3>
-        <p class='text-gray-900 dark:text-white'>
+        <h3 class='type-label text-zinc-600 dark:text-zinc-400 mb-4'>About</h3>
+        <p class='text-zinc-900 dark:text-white'>
           Just a laid-back software engineer who loves automating boring stuff,
           diving into data, and poking around APIs to make cool things happen.
           Living the Windows/Linux/Mac life because one OS is never enough. Made
@@ -53,14 +53,14 @@ const currentYear = new Date().getFullYear();
 
       <!-- Links Section -->
       <section>
-        <h3 class='text-lg font-semibold mb-4'>Links</h3>
+        <h3 class='type-label text-zinc-600 dark:text-zinc-400 mb-4'>Links</h3>
         <nav aria-label='Footer navigation'>
           <ul class='space-y-2'>
             <!-- Blog link -->
             <li>
               <a
                 href='/blog'
-                class='text-gray-900 dark:text-white dark:hover:text-white transition-colors'
+                class='text-zinc-900 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors'
               >
                 Blog
               </a>
@@ -71,12 +71,12 @@ const currentYear = new Date().getFullYear();
 
       <!-- Social Section -->
       <section>
-        <h3 class='text-lg font-semibold mb-4'>Connect</h3>
+        <h3 class='type-label text-zinc-600 dark:text-zinc-400 mb-4'>Connect</h3>
         <!-- Email contact -->
         <address class='mb-4 not-italic'>
           <a
             href='mailto:theeruttop@gmail.com'
-            class='text-gray-900 dark:text-white hover:text-purple-600 dark:hover:text-purple-400 transition-colors flex items-center'
+            class='text-zinc-900 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors flex items-center'
           >
             <svg class='h-5 w-5 mr-2' fill='none' stroke='currentColor' viewBox='0 0 24 24'>
               <path stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z'></path>
@@ -92,7 +92,7 @@ const currentYear = new Date().getFullYear();
             href='https://github.com/topkoong'
             target='_blank'
             rel='noopener noreferrer'
-            class='text-gray-900 dark:text-white hover:text-purple-600 dark:hover:text-purple-400 transition-colors'
+            class='text-zinc-900 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors'
             aria-label='GitHub Profile'
           >
             <span class='sr-only'>GitHub</span>
@@ -108,7 +108,7 @@ const currentYear = new Date().getFullYear();
             href='https://x.com/toptheerut'
             target='_blank'
             rel='noopener noreferrer'
-            class='text-gray-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors'
+            class='text-zinc-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors'
             aria-label='X/Twitter Profile'
           >
             <span class='sr-only'>X/Twitter</span>
@@ -123,7 +123,7 @@ const currentYear = new Date().getFullYear();
     </div>
 
     <!-- Copyright notice -->
-    <div class='mt-8 pt-8 border-t border-gray-200 dark:border-gray-800 text-center text-gray-500 dark:text-gray-400'>
+    <div class='mt-10 type-label text-zinc-600 dark:text-zinc-400'>
       <p>&copy; {currentYear} Theeruttop (Toppy). All rights reserved.</p>
     </div>
   </div>

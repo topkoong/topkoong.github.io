@@ -16,6 +16,54 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
+  Design tokens
+  - font-sans:  Geist for Latin text, IBM Plex Sans Thai for Thai text.
+                This is the base font of the whole site.
+  - font-label: JetBrains Mono, used for small uppercase labels
+*/
+@theme {
+  --font-sans:
+    'Geist', 'IBM Plex Sans Thai', ui-sans-serif, system-ui, sans-serif,
+    'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  --font-label: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/*
+  Type scale
+  One utility per text style, so pages share the same sizes and spacing.
+  Headings are set tight and in sentence case.
+*/
+@utility type-display {
+  font-weight: 500;
+  font-size: clamp(3rem, 9.2vw, 7.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+}
+
+@utility type-display-2 {
+  font-weight: 500;
+  font-size: clamp(1.875rem, 4vw, 3.25rem);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+@utility type-display-3 {
+  font-weight: 400;
+  font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+@utility type-label {
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/*
   Tailwind v3 compatibility styles, so the site looks and behaves the same
   as it did before the v4 upgrade:
   - v4 changed the default border color to `currentcolor`

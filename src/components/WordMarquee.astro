@@ -1,0 +1,104 @@
+---
+/**
+ * Word Marquee Component
+ *
+ * A full-width band of large words that drifts slowly from right to left.
+ * The list is rendered twice so the loop is seamless; the second copy is
+ * hidden from assistive technology.
+ *
+ * Motion rules:
+ * - Paused by the "Pause motion" button (data-motion='paused' on <html>,
+ *   see HeroBackdrop.astro) and while the pointer is over the band
+ * - Static and centred when the visitor prefers reduced motion
+ *
+ * @fileoverview Slow horizontal marquee of words
+ * @author Theeruttop (Toppy)
+ */
+
+interface Props {
+  words: string[]; // Words to show, in order
+  highlight?: string; // Optional word shown in the main text colour
+}
+
+const { words, highlight } = Astro.props;
+---
+
+<div class='word-marquee'>
+  <div class='word-marquee-track'>
+    {
+      [0, 1].map((copy) => (
+        <ul class='word-marquee-list' aria-hidden={copy === 1 ? 'true' : undefined}>
+          {words.map((word) => (
+            <li
+              class:list={[
+                'type-display-2',
+                word === highlight
+                  ? 'text-zinc-900 dark:text-white'
+                  : 'text-zinc-500 dark:text-zinc-500',
+              ]}
+            >
+              {word}
+            </li>
+          ))}
+        </ul>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .word-marquee {
+    width: 100%;
+    overflow: hidden;
+  }
+
+  /* Two copies of the list side by side; sliding by half the width loops */
+  .word-marquee-track {
+    display: flex;
+    width: max-content;
+    animation: word-marquee 36s linear infinite;
+  }
+
+  .word-marquee-list {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: clamp(1.5rem, 4vw, 3rem);
+    padding-right: clamp(1.5rem, 4vw, 3rem);
+    margin: 0;
+    list-style: none;
+  }
+
+  .word-marquee:hover .word-marquee-track,
+  :global([data-motion='paused']) .word-marquee-track {
+    animation-play-state: paused;
+  }
+
+  @keyframes word-marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* Reduced motion: no movement, one centred copy of the list */
+  @media (prefers-reduced-motion: reduce) {
+    .word-marquee-track {
+      width: 100%;
+      justify-content: center;
+      animation: none;
+    }
+
+    .word-marquee-list {
+      flex-wrap: wrap;
+      justify-content: center;
+      padding-right: 0;
+    }
+
+    .word-marquee-list[aria-hidden='true'] {
+      display: none;
+    }
+  }
+</style>
